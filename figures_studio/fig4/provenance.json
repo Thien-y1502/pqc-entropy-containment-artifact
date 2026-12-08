@@ -1,0 +1,28 @@
+{
+  "stem": "fig4",
+  "preset": "ieee_journal",
+  "style_version": "V2_LaTeX_Serif_Ortho",
+  "generated_utc": "2026-12-08T18:17:23.006992+00:00",
+  "dpi_png": 600,
+  "outputs": {
+    "pdf": {
+      "file": "fig4.pdf",
+      "sha256": "a3aebf4cdbcd274ebefeb82aedae9c58d5d7bce5b70db2cdc3d1f2f9392c841c"
+    },
+    "svg": {
+      "file": "fig4.svg",
+      "sha256": "074125ed2a6ca3b5c66d990c92cbc90ee9f728bb5b589897e3f4d213fed261e4"
+    },
+    "png": {
+      "file": "fig4.png",
+      "sha256": "9f82c0861cc138af449cd513a7702e10465fd605478e4a561273da5c2d86219e"
+    }
+  },
+  "source_csvs": [
+    {
+      "path": "paired_contrasts.csv",
+      "sha256": "35272221f8ae4004710391d6e274617f2c8377ae491158fbe0bee444c8cb57ad"
+    }
+  ],
+  "notes": "Nominal wall-time paired block median ratios and 95% bootstrap intervals across 40 randomized blocks."
+}

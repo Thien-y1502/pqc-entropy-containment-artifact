@@ -1,0 +1,155 @@
+\documentclass[border=6pt]{standalone}
+\usepackage[T1]{fontenc}
+\usepackage{mathptmx}
+\usepackage{amsmath,amssymb}
+\usepackage{xcolor}
+\usepackage{tikz}
+\usetikzlibrary{arrows.meta, positioning, calc, fit, backgrounds}
+
+\definecolor{oiBlue}{HTML}{0072B2}
+\definecolor{oiBlueBg}{HTML}{EFF6FB}
+\definecolor{oiGreen}{HTML}{009E73}
+\definecolor{oiGreenBg}{HTML}{EEF8F4}
+\definecolor{oiOrange}{HTML}{D55E00}
+\definecolor{oiOrangeBg}{HTML}{FDF2EB}
+\definecolor{oiPurple}{HTML}{CC79A7}
+\definecolor{oiPurpleBg}{HTML}{FAF1F6}
+\definecolor{oiGold}{HTML}{B87D00}
+\definecolor{oiGoldBg}{HTML}{FDF8EA}
+\definecolor{oiSlate}{HTML}{2C3E50}
+\definecolor{oiSlateBg}{HTML}{F4F6F8}
+
+\newcommand{\btitle}[1]{{\rmfamily\fontsize{9.8}{11.5}\selectfont\bfseries #1}}
+
+\begin{document}
+\begin{tikzpicture}[
+  font=\rmfamily\fontsize{9.5}{11.5}\selectfont,
+  >=Stealth,
+  line cap=round,
+  line join=round,
+  oarr/.style={->, line width=1.15pt, rounded corners=3pt},
+  lblpill/.style={
+    font=\rmfamily\fontsize{8.8}{10.2}\selectfont\bfseries,
+    fill=white, inner sep=2.5pt, rounded corners=1.5pt, align=center
+  },
+  box/.style={
+    draw=#1, fill=#1Bg, line width=1.05pt, rounded corners=3.5pt,
+    inner sep=6.5pt, align=center
+  },
+  hdr/.style={
+    font=\rmfamily\fontsize{10.2}{12}\selectfont\bfseries, anchor=west
+  },
+  layerframe/.style={
+    draw=#1, fill=#1Bg!42!white, line width=1.15pt, dashed, rounded corners=5pt,
+    inner sep=10pt
+  }
+]
+
+% =====================================================================
+% LAYER 1 (TOP): SHARED OR UNREACHED TOPOLOGY (A0, A1, A2)
+% =====================================================================
+\node[box=oiOrange, text width=3.50cm, minimum height=2.25cm] (s0) at (0, 0) {
+  \btitle{Resettable Root $S$}\\[4pt]
+  Single mutable root\\
+  State reset $S \mapsto S^{\star}$
+};
+
+\node[box=oiGold, text width=4.20cm, minimum height=2.25cm, right=0.80cm of s0] (d0) {
+  \btitle{Shared / Labeled Router}\\[4pt]
+  $U_j = G(S, \ell_j)$ ($j \in \{o, p\}$)\\
+  Shared state ancestry
+};
+
+\node[box=oiOrange, text width=3.85cm, minimum height=1.15cm] (o0) at ($(d0.east) + (3.10cm, 0.72cm)$) {
+  \btitle{ML-KEM Origin $c_o$}\\[2pt]
+  Consumes $G(S^\star, \ell_o)$
+};
+
+\node[box=oiOrange, text width=3.85cm, minimum height=1.15cm] (p0) at ($(d0.east) + (3.10cm, -0.72cm)$) {
+  \btitle{Peer Consumer $c_p$}\\[2pt]
+  X25519 / HQC-3 repeats
+};
+
+\node[box=oiSlate, text width=3.95cm, minimum height=2.25cm, dashed, right=0.70cm of $(o0.east)!0.5!(p0.east)$] (unused) {
+  \btitle{Configured Alt.\ RNG $S'$}\\[4pt]
+  Present in config (A2)\\
+  No runtime reached edge
+};
+
+\draw[oarr, oiOrange] (s0.east) -- (d0.west);
+\coordinate (fork1) at ($(d0.east) + (0.48cm, 0)$);
+\draw[line width=1.15pt, oiOrange] (d0.east) -- (fork1);
+\draw[oarr, oiOrange] (fork1) |- (o0.west);
+\draw[oarr, oiOrange] (fork1) |- (p0.west);
+\draw[densely dashed, line width=1.0pt, oiSlate] ($(p0.east)!0.5!(o0.east)$) ++(0.12cm, 0) -- (unused.west);
+\node[font=\rmfamily\fontsize{9.5}{10}\selectfont\bfseries, text=oiOrange, fill=white, inner sep=1pt] at ($(p0.east)!0.5!(o0.east) + (0.40cm, 0)$) {$\times$};
+
+\node[hdr, text=oiOrange] (L1title) at ($(s0.north west |- o0.north) + (0, 0.48cm)$)
+  {Layer 1: Shared-Root or Unreached-Split Topology (A0, A1, A2 $\implies 0/8$ Peer Freshness)};
+\begin{scope}[on background layer]
+  \node[layerframe=oiOrange, fit=(L1title)(s0)(d0)(o0)(p0)(unused)] (L1box) {};
+\end{scope}
+
+% =====================================================================
+% LAYER 2 (BOTTOM): REACHED ROLE-ROUTED TOPOLOGY (A3)
+% =====================================================================
+\coordinate (L2refY) at ($(L1box.south) + (0, -2.95cm)$);
+
+\node[box=oiOrange, text width=3.50cm, minimum height=1.22cm] (so) at ($(s0.center |- L2refY) + (0, 0.78cm)$) {
+  \btitle{Origin Root $S_o$}\\[2pt]
+  Reset $\mathcal{R}_o(S_o) = S_o^\star$
+};
+
+\node[box=oiGreen, text width=3.50cm, minimum height=1.22cm] (sp) at ($(s0.center |- L2refY) + (0, -0.78cm)$) {
+  \btitle{Peer Root $S_p$}\\[2pt]
+  Unaffected by $\mathcal{R}_o$
+};
+
+\node[box=oiBlue, text width=4.20cm, minimum height=1.22cm] (do) at ($(d0.center |- so.center)$) {
+  \btitle{Origin-Scoped Router}\\[2pt]
+  Reaches $\mathrm{Anc}(o) = \{S_o\}$
+};
+
+\node[box=oiGreen, text width=4.20cm, minimum height=1.22cm] (dp) at ($(d0.center |- sp.center)$) {
+  \btitle{Peer-Scoped Router}\\[2pt]
+  Reaches $\mathrm{Anc}(p) = \{S_p\}$
+};
+
+\node[box=oiOrange, text width=3.85cm, minimum height=1.22cm] (oc) at ($(o0.center |- so.center)$) {
+  \btitle{ML-KEM Origin $c_o$}\\[2pt]
+  Repeats under $\mathcal{R}_o$ ($0/8$)
+};
+
+\node[box=oiGreen, text width=3.85cm, minimum height=1.22cm] (pc) at ($(p0.center |- sp.center)$) {
+  \btitle{Peer Consumer $c_p$}\\[2pt]
+  Peer \& comb.\ fresh ($8/8$)
+};
+
+\node[box=oiSlate, text width=3.95cm, minimum height=2.55cm] (bound) at ($(unused.center |- L2refY)$) {
+  \btitle{Assurance Boundary}\\[4pt]
+  $\mathcal{R}_o(S_o,S_p) = (S_o^\star, S_p)$\\
+  Tests artifact equality $F^{(j)}$;\\
+  no IND-CCA claim inferred
+};
+
+\draw[oarr, oiOrange] (so.east) -- (do.west);
+\draw[oarr, oiOrange] (do.east) -- (oc.west);
+\draw[oarr, oiGreen]  (sp.east) -- (dp.west);
+\draw[oarr, oiGreen]  (dp.east) -- (pc.west);
+
+\node[hdr, text=oiGreen] (L2title) at ($(so.north west) + (0, 0.48cm)$)
+  {Layer 2: Reached Role-Routed Containment Topology (A3 $\implies 0/8$ Origin, $8/8$ Peer \& Combined)};
+\begin{scope}[on background layer]
+  \node[layerframe=oiGreen, fit=(L2title)(so)(sp)(do)(dp)(oc)(pc)(bound)] (L2box) {};
+\end{scope}
+
+% Clean separator pill between Layer 1 and Layer 2
+\coordinate (midY) at ($(L1box.south)!0.50!(L2box.north)$);
+\draw[oiBlue, dashed, line width=1.15pt]
+  ($(L1box.west |- midY)$) -- ($(L1box.east |- midY)$);
+\node[lblpill, text=oiBlue, draw=oiBlue, line width=0.8pt]
+  at ($(L1box.west |- midY)!0.50!(L1box.east |- midY)$)
+  {Consumed-Interface Reachability Boundary: $\mathrm{Reach}(s_o, c_o) \land \neg\mathrm{Reach}(s_o, c_p)$};
+
+\end{tikzpicture}
+\end{document}

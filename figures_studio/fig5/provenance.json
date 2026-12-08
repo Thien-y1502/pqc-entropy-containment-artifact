@@ -1,0 +1,28 @@
+{
+  "stem": "fig5",
+  "preset": "ieee_journal",
+  "style_version": "V2_LaTeX_Serif_Ortho",
+  "generated_utc": "2026-12-08T18:17:24.946174+00:00",
+  "dpi_png": 600,
+  "outputs": {
+    "pdf": {
+      "file": "fig5.pdf",
+      "sha256": "9b024b896461ccb87617cd002bb22a37d1d0b9db3fd00725a2d720acd2614ca0"
+    },
+    "svg": {
+      "file": "fig5.svg",
+      "sha256": "d99d1bb319587c0e4ccd78ca9e9316ccf7418b53b9fe6447ed7c164d4278699f"
+    },
+    "png": {
+      "file": "fig5.png",
+      "sha256": "a1992f7c8480eb65d84b1a994cc86285022c821e7fb7f4a56b3fe4a69ce295e0"
+    }
+  },
+  "source_csvs": [
+    {
+      "path": "paired_contrasts.csv",
+      "sha256": "35272221f8ae4004710391d6e274617f2c8377ae491158fbe0bee444c8cb57ad"
+    }
+  ],
+  "notes": "Nominal child CPU-time paired block median ratios and 95% bootstrap intervals across 40 randomized blocks."
+}
