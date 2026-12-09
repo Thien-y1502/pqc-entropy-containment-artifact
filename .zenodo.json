@@ -1,6 +1,6 @@
 {
-  "title": "Entropy-State Fault Containment in Hybrid and Dual Post-Quantum Key Establishment: Reproducibility Code, Benchmark Data, and Vector Figures (v1.0.0)",
-  "description": "Reproducible IEEE manuscript artifact and Stage 5B verified figures for pqc-entropy-containment-artifact.",
+  "title": "Entropy-State Fault Containment in Hybrid and Dual PQC: Reproducibility Code, Benchmark Data, and Vector Figures (v1.0.0)",
+  "description": "Reproducibility code, matched-pair fault datasets, and vector figures for PQC entropy containment.",
   "upload_type": "software",
   "access_right": "open",
   "license": "MIT",

@@ -1,6 +1,6 @@
 cff-version: 1.2.0
 message: "If you use this artifact, please cite the accompanying manuscript and repository."
-title: "Entropy-State Fault Containment in Hybrid and Dual Post-Quantum Key Establishment — Reproducibility & Figure Artifact"
+title: "Entropy-State Fault Containment in Hybrid and Dual PQC — Reproducibility & Figure Artifact"
 version: "1.0.0"
 date-released: "2026-12-09"
 license: MIT

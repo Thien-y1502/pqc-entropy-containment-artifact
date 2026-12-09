@@ -70,7 +70,7 @@
   X25519 / HQC-3 repeats
 };
 
-\node[box=oiSlate, text width=3.95cm, minimum height=2.25cm, dashed, right=0.70cm of $(o0.east)!0.5!(p0.east)$] (unused) {
+\node[box=oiSlate, text width=3.95cm, minimum height=2.25cm, dashed, right=1.20cm of $(o0.east)!0.5!(p0.east)$] (unused) {
   \btitle{Configured Alt.\ RNG $S'$}\\[4pt]
   Present in config (A2)\\
   No runtime reached edge
@@ -81,8 +81,10 @@
 \draw[line width=1.15pt, oiOrange] (d0.east) -- (fork1);
 \draw[oarr, oiOrange] (fork1) |- (o0.west);
 \draw[oarr, oiOrange] (fork1) |- (p0.west);
-\draw[densely dashed, line width=1.0pt, oiSlate] ($(p0.east)!0.5!(o0.east)$) ++(0.12cm, 0) -- (unused.west);
-\node[font=\rmfamily\fontsize{9.5}{10}\selectfont\bfseries, text=oiOrange, fill=white, inner sep=1pt] at ($(p0.east)!0.5!(o0.east) + (0.40cm, 0)$) {$\times$};
+\draw[densely dashed, line width=1.0pt, oiSlate] (p0.east) -- (unused.west |- p0.east);
+\coordinate (xmid) at ($(p0.east)!0.5!(unused.west |- p0.east)$);
+\draw[line width=1.25pt, oiOrange] ($(xmid) + (-1.5mm, -1.5mm)$) -- ($(xmid) + (1.5mm, 1.5mm)$);
+\draw[line width=1.25pt, oiOrange] ($(xmid) + (-1.5mm, 1.5mm)$) -- ($(xmid) + (1.5mm, -1.5mm)$);
 
 \node[hdr, text=oiOrange] (L1title) at ($(s0.north west |- o0.north) + (0, 0.48cm)$)
   {Layer 1: Shared-Root or Unreached-Split Topology (A0, A1, A2 $\implies 0/8$ Peer Freshness)};
@@ -93,7 +95,7 @@
 % =====================================================================
 % LAYER 2 (BOTTOM): REACHED ROLE-ROUTED TOPOLOGY (A3)
 % =====================================================================
-\coordinate (L2refY) at ($(L1box.south) + (0, -2.95cm)$);
+\coordinate (L2refY) at ($(L1box.south) + (0, -3.55cm)$);
 
 \node[box=oiOrange, text width=3.50cm, minimum height=1.22cm] (so) at ($(s0.center |- L2refY) + (0, 0.78cm)$) {
   \btitle{Origin Root $S_o$}\\[2pt]

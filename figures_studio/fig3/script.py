@@ -27,9 +27,9 @@ arch_order = [
     ("A4_HEDGED", "A4: Context"),
 ]
 rec_order = [
-    ("nominal", "Nominal"),
-    ("origin_rng_state_reuse", "Reset ($R$)"),
-    ("origin_rng_and_context_reuse", "Joint ($R+C$)"),
+    ("nominal", "Nominal\n"),
+    ("origin_rng_state_reuse", "Reset\n($R$)"),
+    ("origin_rng_and_context_reuse", "Joint\n($R+C$)"),
 ]
 
 panels = [
@@ -42,7 +42,7 @@ panels = [
 cmap = ListedColormap(["#FBE5D8", "#DDF3EC"])
 
 fig, axes = plt.subplots(1, 3, figsize=(7.25, 3.05), sharey=True)
-fig.subplots_adjust(left=0.145, right=0.985, top=0.80, bottom=0.16, wspace=0.12)
+fig.subplots_adjust(left=0.145, right=0.985, top=0.80, bottom=0.20, wspace=0.14)
 
 for idx, (col, ptitle) in enumerate(panels):
     ax = axes[idx]

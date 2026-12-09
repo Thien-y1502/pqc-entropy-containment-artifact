@@ -1,8 +1,8 @@
-# Entropy-State Fault Containment in Hybrid and Dual Post-Quantum Key Establishment
+# Entropy-State Fault Containment in Hybrid and Dual PQC
 
 **Public Reproducibility Code, Benchmark Data, and Publication Figure Artifact (`v1.0.0`)**
 
-Reproducible IEEE manuscript artifact and Stage 5B verified figures for pqc-entropy-containment-artifact.
+Reproducibility code, matched-pair fault datasets, and vector figures for PQC entropy containment.
 
 ## Repository Structure
 
