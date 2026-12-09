@@ -2,7 +2,7 @@
 
 **Public Reproducibility Code, Benchmark Data, and Publication Figure Artifact (`v1.0.0`)**
 
-Reproducible artifact for entropy-containment testing across Go TLS, RustCrypto X-Wing, and liboqs dual-PQC
+Reproducible IEEE manuscript artifact and Stage 5B verified figures for pqc-entropy-containment-artifact.
 
 ## Repository Structure
 
