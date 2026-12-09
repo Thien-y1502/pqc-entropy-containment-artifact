@@ -1,0 +1,27 @@
+{
+  "a3_under_joint_dual_rng_reuse": {
+    "combined_fresh": 0,
+    "origin_fresh": 0,
+    "peer_fresh": 0
+  },
+  "a4_under_origin_rng_and_ctx_reuse": {
+    "combined_fresh": 0,
+    "origin_fresh": 0,
+    "peer_fresh": 0
+  },
+  "a4_under_origin_rng_reuse_only": {
+    "combined_fresh": 1,
+    "origin_fresh": 1,
+    "peer_fresh": 1
+  },
+  "extended_fault_boundary_rows": 30,
+  "nominal_ci95_covers_unity_count": 53,
+  "nominal_ci95_within_15pct_band": 54,
+  "nominal_max_ci_high": 1.100634,
+  "nominal_max_median_ratio": 1.047104,
+  "nominal_min_ci_low": 0.88679,
+  "nominal_min_median_ratio": 0.952702,
+  "nominal_paired_contrast_rows": 54,
+  "recorded_freshness_cells_verified": 15,
+  "total_paired_contrast_rows": 162
+}
