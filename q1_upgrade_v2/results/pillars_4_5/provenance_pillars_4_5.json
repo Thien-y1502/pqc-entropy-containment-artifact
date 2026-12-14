@@ -1,0 +1,116 @@
+{
+  "schema_version": "pqc24-tifs-pillars-4-5-provenance-v1",
+  "generated_utc": "2026-12-14T06:11:41Z",
+  "verification_status": "ALL_CHECKS_PASSED",
+  "environment": {
+    "docker_engine_version": "29.9.2",
+    "linux_kernel_in_container": "Linux 6.18.58.1-microsoft-standard-WSL2 x86_64",
+    "gcc_version": "gcc (Debian 12.2.0-14+deb12u1) 12.2.0",
+    "go_version": "go1.26.12"
+  },
+  "upstream_libraries": {
+    "openssl": {
+      "version_string": "OpenSSL 3.5.10 1 Dec 2026",
+      "release_tag": "openssl-3.5.10",
+      "tarball_sha256_verified": "809c73022dfbda5dc7c6c6908cb838d59cbbace61c02f4e6b5cbf0b3c456ca03",
+      "docker_image": "pqc24-ext-openssl35",
+      "docker_image_id": "sha256:1d433d013782dd5538886b27de7ec9522e0f8b9f375eab01ed2a511c257271c4"
+    },
+    "cloudflare_circl": {
+      "module": "github.com/cloudflare/circl",
+      "version": "v1.6.5",
+      "docker_image": "pqc24-ext-circl",
+      "docker_image_id": "sha256:8060dbd96225a5c6fe89de0779716f84139bf243b350d55d37cbea8e8e12ac57"
+    },
+    "linux_fork_testbed": {
+      "syscalls_verified": [
+        "mmap(MAP_PRIVATE|MAP_ANONYMOUS)",
+        "madvise(MADV_WIPEONFORK=18)",
+        "fork(2)",
+        "getrandom(2)",
+        "waitpid(2)",
+        "clock_gettime(CLOCK_MONOTONIC)"
+      ],
+      "crypto_backend": "OpenSSL 3.5.10 1 Dec 2026",
+      "docker_image": "pqc24-ext-linuxfork",
+      "docker_image_id": "sha256:a3a71bb518ff956c8721921c50730bc21c2d92e7c04394a211797aaaee346916"
+    }
+  },
+  "verified_experiment_totals": {
+    "pillar_4a_openssl35": {
+      "n_configs": 4,
+      "n_recipes": 4,
+      "n_matched_pairs": 128,
+      "n_handshakes": 256,
+      "decaps_agreement_rate": "256/256 (100%)",
+      "upstream_probe": {
+        "openssl_version": "OpenSSL 3.5.10 1 Dec 2026",
+        "native_hybrid_scheme": "X25519MLKEM768",
+        "ml_kem_slot": 0,
+        "origin_ct_bytes": 1088,
+        "peer_ct_bytes": 32,
+        "combined_ct_bytes": 1120,
+        "combined_ss_bytes": 64,
+        "cross_libctx_probe_key_owner_ctx_reached": false,
+        "cross_libctx_probe_caller_op_ctx_reached": true,
+        "both_components_coupled_to_single_libctx": true,
+        "upstream_source_location": "providers/implementations/kem/mlx_kem.c:mlx_kem_encapsulate"
+      }
+    },
+    "pillar_4b_circl": {
+      "circl_module_version": "v1.6.5",
+      "go_version": "go1.26.12",
+      "n_configs": 5,
+      "n_recipes": 4,
+      "n_matched_pairs": 160,
+      "n_handshakes": 320,
+      "decaps_agreement_rate": "320/320 (100%)",
+      "hybrid_x25519mlkem768_coupled_seed_bytes": "32/32",
+      "xwing_origin_only_seed_bytes": "0..31 (32/64)",
+      "xwing_peer_only_seed_bytes": "32..63 (32/64)"
+    },
+    "pillar_5_linux_fork": {
+      "kernel_version": "Linux 6.18.58.1-microsoft-standard-WSL2 x86_64",
+      "openssl_version": "OpenSSL 3.5.10 1 Dec 2026",
+      "n_conditions": 3,
+      "n_fork_pairs": 48,
+      "n_distinct_child_processes": 96,
+      "decaps_agreement_rate": "96/96 (100%)"
+    },
+    "total_real_cryptographic_handshakes": 672
+  },
+  "result_file_sha256": {
+    "openssl35_diagnostic_trials.csv": {
+      "sha256": "6cd969dc2beac6ff9493b7b677591104096fd830cbbdb05ee19110766a7f81ce",
+      "bytes": 81857
+    },
+    "openssl35_summary.csv": {
+      "sha256": "d933d776c61c66558ea5813d440c04990408141c7bd7ea6c66d7d6bdd69a980f",
+      "bytes": 1921
+    },
+    "openssl35_upstream_probe.json": {
+      "sha256": "85a6a873b2dc868352279933ee16f7151c5a4481a7fc51fb0fa2e76a077b19ea",
+      "bytes": 473
+    },
+    "circl_diagnostic_trials.csv": {
+      "sha256": "fe310c68ae38f004c5681e277fcbe5a0d8ed7bc01bb6beeba2ec3a9e99633967",
+      "bytes": 105014
+    },
+    "circl_summary.csv": {
+      "sha256": "8fbe3d7fc31c6e0b818aa4663c485988aeb5af0eb740028b4a4b891c2225cb00",
+      "bytes": 2660
+    },
+    "circl_perturbation_check.json": {
+      "sha256": "3c5ccac300b48fd3dedd87296d4b71fe55e9de7138f58bafdf49732825b7b8fa",
+      "bytes": 20169
+    },
+    "linux_fork_wipeonfork_trials.csv": {
+      "sha256": "c9be142e11bce0b3c1d2fe7c202719595c48f629ba5c1a117fdef03bf7e6d8d1",
+      "bytes": 33578
+    },
+    "linux_fork_summary.csv": {
+      "sha256": "98fdacdc85aefa64b48ac6b03c3d027d797f371c0c5cf4e43539e566451dd966",
+      "bytes": 863
+    }
+  }
+}

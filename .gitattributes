@@ -2,3 +2,6 @@
 # Python's RFC-4180 CSV writer emits CRLF. Preserve those bytes because the
 # committed analysis envelope hashes the exact generated CSV artifacts.
 results/performance-analysis/*.csv binary
+q1_upgrade_v2/results/**/*.csv binary
+q1_upgrade_v2/results/**/*.json binary
+q1_upgrade_v2/figures_studio/*.pdf binary

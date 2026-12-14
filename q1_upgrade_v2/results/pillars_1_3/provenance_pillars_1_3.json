@@ -1,0 +1,157 @@
+{
+  "baseline_cost_sha256": {
+    "analysis-envelope.json": "f44c99f1f883d5e054aa8f759187fd00aa6ae89b5e5fdd8a5fb96c55836a5cd7",
+    "cell_summary.csv": "1a2071cfb80fa46bda37ca96407e17119b20d5db996a082603f1776610da4d29",
+    "paired_contrasts.csv": "35272221f8ae4004710391d6e274617f2c8377ae491158fbe0bee444c8cb57ad",
+    "performance_analysis.json": "88eb76aa66342d0e1bdf73cacdb056dba9b1391636ff47373a4162f5a5d8dcaa"
+  },
+  "experiment_design": {
+    "anchor_base": 1000,
+    "architectures": [
+      "A0_SHARED",
+      "A1_LABEL_ONLY",
+      "A2_GLOBAL_SPLIT_SHAM",
+      "A3_ROLE_ROUTED",
+      "A4_HEDGED"
+    ],
+    "pairs_per_cell": 8,
+    "paths": [
+      "go-tls13-client",
+      "go-tls13-server",
+      "rustcrypto-xwing",
+      "liboqs-mlkem768-hqc3"
+    ],
+    "primary_schedule_seed": 2026121401,
+    "recipes": [
+      "r0_nominal",
+      "r1_origin_rollback",
+      "r2_origin_and_context_rollback",
+      "r3_peer_only_rollback",
+      "r4_dual_state_rollback"
+    ],
+    "replay_schedule_seed": 2026121402,
+    "suite_a_primary_pairs": 800,
+    "suite_a_replay_pairs": 800,
+    "suite_a_total_pairs": 1600,
+    "suite_b_total_pairs": 320,
+    "total_cryptographic_executions": 3840,
+    "total_matched_and_counterfactual_pairs": 1920
+  },
+  "output_sha256": {
+    "go_role_perturbation_verification.json": "56114ce0bc8aeaf56465b99c2dd98813d77f620d55a27c869df72fe5b96688f3",
+    "suite_a_cell_summary.csv": "370a0488c8f53a0b9ef73d801999891c1bfc57b45b296fc895cfd503250393be",
+    "suite_a_full_matrix_primary.csv": "ab533b98e1e8f6b77acde88ae7820ad01df542596238c7322301690be51a32e5",
+    "suite_a_full_matrix_replay.csv": "c2ced2939d175f8b69158dd4ecc772d8fc3c64fbe87405ee6e4fc580909a4e3c",
+    "suite_b_counterfactual_noninterference.csv": "c9834134ca852844945dae537480ef5dab00e02d583d991122435e316599fe3d",
+    "suite_b_summary.csv": "35ff093c5adf9e9f8736a1606f8c9806f9ba98e8ecaf2514bd33e32a3f621db4"
+  },
+  "raw_jsonl_sha256": {
+    "go-tls13-client_stock_parity.jsonl": "d4db0434aea75c12b79333a52155f840333979dff73725e65f80fa0c4ff6cb3d",
+    "go-tls13-client_suite_a_primary.jsonl": "ea99cff9db1d931b668a3a92d5e23c7ca539d98f65b4852fcf556cbd73d2b585",
+    "go-tls13-client_suite_a_replay.jsonl": "df4abafa8463ee1c55e82c78fdb2755afdac09d707c9c6395bcf61817191a15f",
+    "go-tls13-client_suite_b.jsonl": "84682968ae85d48226ad66b41a198527e000d8d5403b832dbe009261c2b8e57d",
+    "go-tls13-server_suite_a_primary.jsonl": "c24617eab8723861bfffb855745abc37438d7404303eaef6aac9f30998ea415b",
+    "go-tls13-server_suite_a_replay.jsonl": "0be70fbd48b0e8ebc144ad194c072035ef3cc55897c17925127f7eabcd218faa",
+    "go-tls13-server_suite_b.jsonl": "f6ab282689d861d3704d98504cf2d161d835958e2eb21e7372b9422b963ac03f",
+    "liboqs-mlkem768-hqc3_suite_a_primary.jsonl": "d0e1283a0eb8b6b37c2f8841af52a4da30dd96af275c07b4e50d9037f9b8faed",
+    "liboqs-mlkem768-hqc3_suite_a_replay.jsonl": "7383d8059c0fe2a0694ce5969dd3097d48ce6a3350f104f33184033d2dce6715",
+    "liboqs-mlkem768-hqc3_suite_b.jsonl": "895599771e3de2bb15d0f38f4285a4dbdc63ba58bf507e8dd2900610f61e8fc6",
+    "rustcrypto-xwing_suite_a_primary.jsonl": "f4eeec520bf24d5ab7462ab7b4eebb1431953a79f4a94d7b6efcf245f9c8444d",
+    "rustcrypto-xwing_suite_a_replay.jsonl": "8fd38a40b5272c62cb7f3a04106fcdd17197fd22b56c9f664d32eee1daad47de",
+    "rustcrypto-xwing_suite_b.jsonl": "6ea6df6a1ce4e6cfb15cef936bed116b13687c4904dbcffe42b339750746d9a0"
+  },
+  "schema_version": "2.0",
+  "status": "PASS",
+  "toolchains_and_images": {
+    "base_images": {
+      "go_builder": "golang:1.24.13-bookworm@sha256:1a6d4452c65dea36aac2e2d606b01b4a029ec90cc1ae53890540ce6173ea77ac",
+      "liboqs_builder": "gcc:13.4.0-bookworm@sha256:3617a214e52a25bde5375dc9503b5e67f01b6c7322a30137e2790aa8e6db5d1f",
+      "runtime": "python:3.13-slim",
+      "rust_builder": "rust:1.90.0-bookworm@sha256:3914072ca0c3b8aad871db9169a651ccfce30cf58303e5d6f2db16d1d8a7e58f"
+    },
+    "docker_images": {
+      "pqc24-core-go": {
+        "created": "2026-12-14T06:13:46.21550825Z",
+        "id": "sha256:7f843b587c732dee6e3739569bfce15eff91bdde0b44bf602be9eafcdda82ebb",
+        "image": "pqc24-core-go",
+        "repo_tags": [
+          "pqc24-core-go:latest"
+        ],
+        "size_bytes": 189584774
+      },
+      "pqc24-core-liboqs": {
+        "created": "2026-12-14T06:14:24.559321435Z",
+        "id": "sha256:07675a026f3ab3e7035f65564f7016ea800e0ad759e1772599719ca0ccd6fd6f",
+        "image": "pqc24-core-liboqs",
+        "repo_tags": [
+          "pqc24-core-liboqs:latest"
+        ],
+        "size_bytes": 177747777
+      },
+      "pqc24-core-rust": {
+        "created": "2026-12-14T06:14:29.640484267Z",
+        "id": "sha256:d194f12e44caa4340735c96f071ffa491113bd707ba6659f06eb3d0ca21b32e1",
+        "image": "pqc24-core-rust",
+        "repo_tags": [
+          "pqc24-core-rust:latest"
+        ],
+        "size_bytes": 177344794
+      }
+    },
+    "go_handshake_server_tls13_patch_sha256": "e8a19136db0e94328f22864be59413e8ee5943723c5f56950674199d2af5f4f4",
+    "go_stock_server_bypass_finding": {
+      "agreement_ok_count": 8,
+      "finding": "Stock Go 1.24.13 tls.Server calls k.Encapsulate() -> drbg.Read -> sysrand.Read (getrandom(2)), bypassing tls.Config.Rand for ML-KEM-768 encapsulation while still reading X25519, ServerHello.Random, and ECDSA CertificateVerify noise from tls.Config.Rand.",
+      "go_version": "go1.24.13",
+      "mlkem_bypasses_config_rand": true,
+      "server_config_rand_raw_read_sizes": [
+        32,
+        32,
+        32
+      ],
+      "server_config_rand_rollback_mlkem_fresh": 8,
+      "server_config_rand_rollback_secret_fresh": 8,
+      "server_config_rand_rollback_x25519_fresh": 0,
+      "stdlib_file": "crypto/tls/handshake_server_tls13.go:284",
+      "stock_server_expected_roles_without_mlkem": [
+        "server_hello_random",
+        "x25519_scalar",
+        "cert_verify_ecdsa"
+      ],
+      "stock_server_non_one_read_count": 3,
+      "stock_server_non_one_read_sizes": [
+        32,
+        32,
+        32
+      ],
+      "trials": 8
+    },
+    "versions": {
+      "cargo_lock_lf_sha256": "ba810b00a56a0126bba7cc813a6ff2686a0fb91c6a24361e12bfff9bbfad0640",
+      "cargo_lock_matches_original_artifact": true,
+      "go": "go1.24.13",
+      "liboqs_tarball_sha256": "162d5b510518ee5f285f82fa1f16402a885176e818bf1b1a4c3c91c9a2f01eae",
+      "liboqs_version": "0.16.0",
+      "rustc": "rustc 1.90.0 (1159e78c4 2025-09-14)",
+      "x_wing_crate": "0.1.1",
+      "x_wing_git_rev": "19275cb6fd15ee64fc5ca93342c22e94dee65f38"
+    }
+  },
+  "verification_gates": {
+    "all_suite_a_agreement_ok": true,
+    "all_suite_a_expectations_matched": true,
+    "all_suite_b_agreement_ok": true,
+    "go_client_stock_vs_v2_wire_parity": "200/200",
+    "go_role_perturbation_client_stock": "8/8 PASS",
+    "go_role_perturbation_client_v2": "8/8 PASS",
+    "go_role_perturbation_server_v2": "8/8 PASS",
+    "liboqs_hkdf_rfc5869_kat": "PASS",
+    "liboqs_hqc3_kat_sha256": "b88d4cfe517446854b5d3c85e6602518a526c5eb95571348ce4ab5915faa05b6",
+    "liboqs_mlkem768_kat_sha256": "5352539586b6c3df58be6158a6250aeff402bd73060b0a3de68850ac074c17c3",
+    "liboqs_role_perturbation": "8/8 PASS",
+    "replay_100pct_digest_parity": true,
+    "replay_pairs_verified": 800,
+    "replay_schedule_positions_changed": 796,
+    "rustcrypto_role_perturbation": "8/8 PASS"
+  }
+}

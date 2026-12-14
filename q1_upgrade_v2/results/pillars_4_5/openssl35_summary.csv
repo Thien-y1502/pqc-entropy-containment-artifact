@@ -1,0 +1,17 @@
+library,openssl_version,config,recipe,n_pairs,origin_fresh_n,peer_fresh_n,wire_fresh_n,secret_fresh_n,direct_peer_invariance_n,direct_origin_invariance_n,origin_intervention_effective_n,peer_intervention_effective_n,origin_libctx_reached_n,peer_libctx_reached_n,decaps_ok_n,decaps_total_n
+openssl35,"OpenSSL 3.5.10 1 Dec 2026",OSSL-Shared,r0_nominal,8,8,8,8,8,NA,NA,NA,NA,8,0,16,16
+openssl35,"OpenSSL 3.5.10 1 Dec 2026",OSSL-Shared,r1_origin_rollback,8,0,0,0,0,0,NA,8,NA,8,0,16,16
+openssl35,"OpenSSL 3.5.10 1 Dec 2026",OSSL-Shared,r3_peer_rollback,8,8,8,8,8,NA,8,NA,0,8,0,16,16
+openssl35,"OpenSSL 3.5.10 1 Dec 2026",OSSL-Shared,r4_dual_rollback,8,0,0,0,0,NA,NA,NA,NA,8,0,16,16
+openssl35,"OpenSSL 3.5.10 1 Dec 2026",OSSL-ShamOverride,r0_nominal,8,8,8,8,8,NA,NA,NA,NA,8,0,16,16
+openssl35,"OpenSSL 3.5.10 1 Dec 2026",OSSL-ShamOverride,r1_origin_rollback,8,0,0,0,0,0,NA,8,NA,8,0,16,16
+openssl35,"OpenSSL 3.5.10 1 Dec 2026",OSSL-ShamOverride,r3_peer_rollback,8,8,8,8,8,NA,8,NA,0,8,0,16,16
+openssl35,"OpenSSL 3.5.10 1 Dec 2026",OSSL-ShamOverride,r4_dual_rollback,8,0,0,0,0,NA,NA,NA,NA,8,0,16,16
+openssl35,"OpenSSL 3.5.10 1 Dec 2026",OSSL-IsolatedLibCtx,r0_nominal,8,8,8,8,8,NA,NA,NA,NA,8,8,16,16
+openssl35,"OpenSSL 3.5.10 1 Dec 2026",OSSL-IsolatedLibCtx,r1_origin_rollback,8,0,8,8,8,8,NA,8,NA,8,8,16,16
+openssl35,"OpenSSL 3.5.10 1 Dec 2026",OSSL-IsolatedLibCtx,r3_peer_rollback,8,8,0,8,8,NA,8,NA,8,8,8,16,16
+openssl35,"OpenSSL 3.5.10 1 Dec 2026",OSSL-IsolatedLibCtx,r4_dual_rollback,8,0,0,0,0,NA,NA,NA,NA,8,8,16,16
+openssl35,"OpenSSL 3.5.10 1 Dec 2026",OSSL-NativeHybrid,r0_nominal,8,8,8,8,8,NA,NA,NA,NA,8,0,16,16
+openssl35,"OpenSSL 3.5.10 1 Dec 2026",OSSL-NativeHybrid,r1_origin_rollback,8,0,0,0,0,0,NA,8,NA,8,0,16,16
+openssl35,"OpenSSL 3.5.10 1 Dec 2026",OSSL-NativeHybrid,r3_peer_rollback,8,8,8,8,8,NA,8,NA,0,8,0,16,16
+openssl35,"OpenSSL 3.5.10 1 Dec 2026",OSSL-NativeHybrid,r4_dual_rollback,8,0,0,0,0,NA,NA,NA,NA,8,0,16,16

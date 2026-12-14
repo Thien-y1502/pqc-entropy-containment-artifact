@@ -1,0 +1,13 @@
+{
+  "openssl_version": "OpenSSL 3.5.10 1 Dec 2026",
+  "native_hybrid_scheme": "X25519MLKEM768",
+  "ml_kem_slot": 0,
+  "origin_ct_bytes": 1088,
+  "peer_ct_bytes": 32,
+  "combined_ct_bytes": 1120,
+  "combined_ss_bytes": 64,
+  "cross_libctx_probe_key_owner_ctx_reached": false,
+  "cross_libctx_probe_caller_op_ctx_reached": true,
+  "both_components_coupled_to_single_libctx": true,
+  "upstream_source_location": "providers/implementations/kem/mlx_kem.c:mlx_kem_encapsulate"
+}

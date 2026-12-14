@@ -1,0 +1,866 @@
+{
+  "cross_implementation_role_verification": {
+    "liboqs_mlkem768_hqc3": {
+      "agreement_all_ok": 8,
+      "hkdf_rfc5869_kat_ok": true,
+      "implementation": "liboqs-mlkem768-hqc3",
+      "liboqs_version": "0.16.0",
+      "origin_flip_origin_changed": 8,
+      "origin_flip_peer_identical": 8,
+      "origin_input_bytes": 32,
+      "peer_flip_origin_identical": 8,
+      "peer_flip_peer_changed": 8,
+      "peer_input_bytes": 40,
+      "status": "PASS",
+      "trials": 8
+    },
+    "rustcrypto_xwing": {
+      "details": [
+        {
+          "origin_flip_origin_changed": true,
+          "origin_flip_peer_identical": true,
+          "peer_flip_origin_identical": true,
+          "peer_flip_peer_changed": true,
+          "rng_read_sizes": [
+            64
+          ],
+          "trial": 0
+        },
+        {
+          "origin_flip_origin_changed": true,
+          "origin_flip_peer_identical": true,
+          "peer_flip_origin_identical": true,
+          "peer_flip_peer_changed": true,
+          "rng_read_sizes": [
+            64
+          ],
+          "trial": 1
+        },
+        {
+          "origin_flip_origin_changed": true,
+          "origin_flip_peer_identical": true,
+          "peer_flip_origin_identical": true,
+          "peer_flip_peer_changed": true,
+          "rng_read_sizes": [
+            64
+          ],
+          "trial": 2
+        },
+        {
+          "origin_flip_origin_changed": true,
+          "origin_flip_peer_identical": true,
+          "peer_flip_origin_identical": true,
+          "peer_flip_peer_changed": true,
+          "rng_read_sizes": [
+            64
+          ],
+          "trial": 3
+        },
+        {
+          "origin_flip_origin_changed": true,
+          "origin_flip_peer_identical": true,
+          "peer_flip_origin_identical": true,
+          "peer_flip_peer_changed": true,
+          "rng_read_sizes": [
+            64
+          ],
+          "trial": 4
+        },
+        {
+          "origin_flip_origin_changed": true,
+          "origin_flip_peer_identical": true,
+          "peer_flip_origin_identical": true,
+          "peer_flip_peer_changed": true,
+          "rng_read_sizes": [
+            64
+          ],
+          "trial": 5
+        },
+        {
+          "origin_flip_origin_changed": true,
+          "origin_flip_peer_identical": true,
+          "peer_flip_origin_identical": true,
+          "peer_flip_peer_changed": true,
+          "rng_read_sizes": [
+            64
+          ],
+          "trial": 6
+        },
+        {
+          "origin_flip_origin_changed": true,
+          "origin_flip_peer_identical": true,
+          "peer_flip_origin_identical": true,
+          "peer_flip_peer_changed": true,
+          "rng_read_sizes": [
+            64
+          ],
+          "trial": 7
+        }
+      ],
+      "implementation": "rustcrypto-xwing",
+      "origin_flip_origin_changed": 8,
+      "origin_flip_peer_identical": 8,
+      "peer_flip_origin_identical": 8,
+      "peer_flip_peer_changed": 8,
+      "source_commit": "19275cb6fd15ee64fc5ca93342c22e94dee65f38",
+      "status": "PASS",
+      "trials": 8,
+      "xwing_crate_version": "0.1.1"
+    }
+  },
+  "exporter_label": "EXPORTER-PQC-ENTROPY-AUDIT",
+  "exporter_length_bytes": 32,
+  "go_client_stock_vs_v2_wire_parity": {
+    "bit_identical_wire_matches": 200,
+    "matched_pairs_checked": 200,
+    "parity_pct": 100.0
+  },
+  "go_tls13_client_stock_stdlib": {
+    "agreement_all_ok": 8,
+    "details": [
+      {
+        "agreement_all_ok": true,
+        "base_origin_output_sha256": "ba31e3be5844e81d78a997d06e1db73676e3bdd44e9e545c89db649bc76dc3ed",
+        "base_peer_output_sha256": "235b06956992e182a587512e7c55f46a69d013a3dd1907617cf822cff4dd15fd",
+        "config_rand_read_sizes": [
+          32,
+          32,
+          1,
+          32,
+          64
+        ],
+        "config_rand_roles": [
+          "client_hello_random",
+          "legacy_session_id",
+          "optional_antitesting_byte",
+          "x25519_scalar",
+          "mlkem_seed"
+        ],
+        "origin_flip_origin_changed": true,
+        "origin_flip_origin_sha256": "6778ccb4961bc77ddfe644cb08e6c005ae66a18dd270c99737192b99a68be552",
+        "origin_flip_peer_identical": true,
+        "origin_input_bytes": 64,
+        "peer_flip_origin_identical": true,
+        "peer_flip_peer_changed": true,
+        "peer_flip_peer_sha256": "0672261ab52d5b9db44a2b58a2b972d5f643c32be2dc8b82c74c45a6e7b42f4a",
+        "peer_input_bytes": 32,
+        "trial": 0
+      },
+      {
+        "agreement_all_ok": true,
+        "base_origin_output_sha256": "297127cec9de44c497fc0bf68947bc2aa4b93ff963712b8a1c4c02764b1da525",
+        "base_peer_output_sha256": "b8d2762d70c59703dd09e73a004197bb3567f097fd7b9bc330b31e0339be8b82",
+        "config_rand_read_sizes": [
+          32,
+          32,
+          32,
+          64
+        ],
+        "config_rand_roles": [
+          "client_hello_random",
+          "legacy_session_id",
+          "x25519_scalar",
+          "mlkem_seed"
+        ],
+        "origin_flip_origin_changed": true,
+        "origin_flip_origin_sha256": "11ba4fb840e6682d8d82932ecd17eeb51d001d4e4d52d57caa8f621d18454ef9",
+        "origin_flip_peer_identical": true,
+        "origin_input_bytes": 64,
+        "peer_flip_origin_identical": true,
+        "peer_flip_peer_changed": true,
+        "peer_flip_peer_sha256": "522e694d1cb251aba79f64f2c9127ac76f7d2b5749bdfe931997b64fe5e0a735",
+        "peer_input_bytes": 32,
+        "trial": 1
+      },
+      {
+        "agreement_all_ok": true,
+        "base_origin_output_sha256": "9b3a618f3aeab3c82730ff2af6c05abdb7a9dce9bb24c44c70998bbccbfb1099",
+        "base_peer_output_sha256": "7821f6dbbb5a23df68d911431ac4fc31b409ed51abb2f3f1ad55cdc0900c70dc",
+        "config_rand_read_sizes": [
+          32,
+          32,
+          1,
+          32,
+          64
+        ],
+        "config_rand_roles": [
+          "client_hello_random",
+          "legacy_session_id",
+          "optional_antitesting_byte",
+          "x25519_scalar",
+          "mlkem_seed"
+        ],
+        "origin_flip_origin_changed": true,
+        "origin_flip_origin_sha256": "aa341f194d5f81ee7d0e4949b8711430ee9f544810ad4c06d473a1a9f2af5549",
+        "origin_flip_peer_identical": true,
+        "origin_input_bytes": 64,
+        "peer_flip_origin_identical": true,
+        "peer_flip_peer_changed": true,
+        "peer_flip_peer_sha256": "57e58db6309338f5f6fd9ee2257e42524629d94d2bc7ddad0be081912013b33a",
+        "peer_input_bytes": 32,
+        "trial": 2
+      },
+      {
+        "agreement_all_ok": true,
+        "base_origin_output_sha256": "71c2129afeac951a98fac84ff582158bf21618e65ac77b36aca10a9354c28d78",
+        "base_peer_output_sha256": "3cbb3a87482a8be1997c25493941d89e53397414faabf578e8e266425b4ad963",
+        "config_rand_read_sizes": [
+          32,
+          32,
+          32,
+          64
+        ],
+        "config_rand_roles": [
+          "client_hello_random",
+          "legacy_session_id",
+          "x25519_scalar",
+          "mlkem_seed"
+        ],
+        "origin_flip_origin_changed": true,
+        "origin_flip_origin_sha256": "fc2544c6a90a88e1de3d5a9c634c78979043dd3c66da9d15ed0b4cfa40d478ba",
+        "origin_flip_peer_identical": true,
+        "origin_input_bytes": 64,
+        "peer_flip_origin_identical": true,
+        "peer_flip_peer_changed": true,
+        "peer_flip_peer_sha256": "1e629e7ea62b208ea5f5f229bf4dce498a79d1cc727906561ef9fa216b3f7e1c",
+        "peer_input_bytes": 32,
+        "trial": 3
+      },
+      {
+        "agreement_all_ok": true,
+        "base_origin_output_sha256": "c8a5bd5cd0d62069adc41e5c8827c56a98e429ac3edeaaf3aceef6568b9bd542",
+        "base_peer_output_sha256": "758eb976d93cb8bf87b75f293b52c4b1f6ade416b166d4eff68eed912d0c1231",
+        "config_rand_read_sizes": [
+          32,
+          32,
+          1,
+          32,
+          64
+        ],
+        "config_rand_roles": [
+          "client_hello_random",
+          "legacy_session_id",
+          "optional_antitesting_byte",
+          "x25519_scalar",
+          "mlkem_seed"
+        ],
+        "origin_flip_origin_changed": true,
+        "origin_flip_origin_sha256": "bab6fd923126ee5a2da5c6f9360c956f208482652a78bdbbe164596fd38190ea",
+        "origin_flip_peer_identical": true,
+        "origin_input_bytes": 64,
+        "peer_flip_origin_identical": true,
+        "peer_flip_peer_changed": true,
+        "peer_flip_peer_sha256": "8d148d862b8e2e985d98430bb98e42f05dc2560c7a9b6c7112203061e0389878",
+        "peer_input_bytes": 32,
+        "trial": 4
+      },
+      {
+        "agreement_all_ok": true,
+        "base_origin_output_sha256": "113ba2d187bd40819596b81e431ffcd5d1b423fd26ad14c03531a1d688cb33fc",
+        "base_peer_output_sha256": "e558e6f41d3e9750022cb6eb7096980b0ec87dbdf0d8c66a7f4c3d6b433e669e",
+        "config_rand_read_sizes": [
+          32,
+          32,
+          32,
+          64
+        ],
+        "config_rand_roles": [
+          "client_hello_random",
+          "legacy_session_id",
+          "x25519_scalar",
+          "mlkem_seed"
+        ],
+        "origin_flip_origin_changed": true,
+        "origin_flip_origin_sha256": "20a40e9fcc8a3a4432a43bb3514cde9c8e87eb3c10017903568134e3e6b5cce4",
+        "origin_flip_peer_identical": true,
+        "origin_input_bytes": 64,
+        "peer_flip_origin_identical": true,
+        "peer_flip_peer_changed": true,
+        "peer_flip_peer_sha256": "bfe98a0edeea8d74087b9844c8e7e1d8d4e037cc57fbad52dd5f495b7ce6f638",
+        "peer_input_bytes": 32,
+        "trial": 5
+      },
+      {
+        "agreement_all_ok": true,
+        "base_origin_output_sha256": "3f1535927165a0c1864cd38dbced53179a752cfbbc46544dfef884ba04332885",
+        "base_peer_output_sha256": "3cbf3908b0b102ffec81e6da6053111138baa33af7bc6eb2f9129e5e746ca5a2",
+        "config_rand_read_sizes": [
+          32,
+          32,
+          1,
+          32,
+          64
+        ],
+        "config_rand_roles": [
+          "client_hello_random",
+          "legacy_session_id",
+          "optional_antitesting_byte",
+          "x25519_scalar",
+          "mlkem_seed"
+        ],
+        "origin_flip_origin_changed": true,
+        "origin_flip_origin_sha256": "e96e20cda46bd37d77e430d7bcb1f883727df3eed6100d0301d059405ed58ebe",
+        "origin_flip_peer_identical": true,
+        "origin_input_bytes": 64,
+        "peer_flip_origin_identical": true,
+        "peer_flip_peer_changed": true,
+        "peer_flip_peer_sha256": "9ce661b8778b22044cb8ea178d98a0bcd3a7bec06b56bfba364f23dfe55a0a26",
+        "peer_input_bytes": 32,
+        "trial": 6
+      },
+      {
+        "agreement_all_ok": true,
+        "base_origin_output_sha256": "19f5cb5481dd6c9d442ea8dcda5d4754dd02c891b4dfa52164467707aa20aa72",
+        "base_peer_output_sha256": "5fae8ca10e9f58222aece36a9d765d4f12c2f438dd48eced328269df3d32c66c",
+        "config_rand_read_sizes": [
+          32,
+          32,
+          1,
+          32,
+          64
+        ],
+        "config_rand_roles": [
+          "client_hello_random",
+          "legacy_session_id",
+          "optional_antitesting_byte",
+          "x25519_scalar",
+          "mlkem_seed"
+        ],
+        "origin_flip_origin_changed": true,
+        "origin_flip_origin_sha256": "d3d2d583fb63796e5506a225701f192116f3dbe13121196ea34f6def7afd2514",
+        "origin_flip_peer_identical": true,
+        "origin_input_bytes": 64,
+        "peer_flip_origin_identical": true,
+        "peer_flip_peer_changed": true,
+        "peer_flip_peer_sha256": "9c896409729031878504173c4e0b23dd00191b33846c8716c604235b18a34ed8",
+        "peer_input_bytes": 32,
+        "trial": 7
+      }
+    ],
+    "endpoint": "client",
+    "origin_flip_origin_changed": 8,
+    "origin_flip_peer_identical": 8,
+    "origin_input_bytes": 64,
+    "peer_flip_origin_identical": 8,
+    "peer_flip_peer_changed": 8,
+    "peer_input_bytes": 32,
+    "status": "PASS",
+    "trials": 8
+  },
+  "go_tls13_client_v2": {
+    "agreement_all_ok": 8,
+    "details": [
+      {
+        "agreement_all_ok": true,
+        "base_origin_output_sha256": "ba31e3be5844e81d78a997d06e1db73676e3bdd44e9e545c89db649bc76dc3ed",
+        "base_peer_output_sha256": "235b06956992e182a587512e7c55f46a69d013a3dd1907617cf822cff4dd15fd",
+        "config_rand_read_sizes": [
+          32,
+          32,
+          32,
+          64
+        ],
+        "config_rand_roles": [
+          "client_hello_random",
+          "legacy_session_id",
+          "x25519_scalar",
+          "mlkem_seed"
+        ],
+        "origin_flip_origin_changed": true,
+        "origin_flip_origin_sha256": "6778ccb4961bc77ddfe644cb08e6c005ae66a18dd270c99737192b99a68be552",
+        "origin_flip_peer_identical": true,
+        "origin_input_bytes": 64,
+        "peer_flip_origin_identical": true,
+        "peer_flip_peer_changed": true,
+        "peer_flip_peer_sha256": "0672261ab52d5b9db44a2b58a2b972d5f643c32be2dc8b82c74c45a6e7b42f4a",
+        "peer_input_bytes": 32,
+        "trial": 0
+      },
+      {
+        "agreement_all_ok": true,
+        "base_origin_output_sha256": "297127cec9de44c497fc0bf68947bc2aa4b93ff963712b8a1c4c02764b1da525",
+        "base_peer_output_sha256": "b8d2762d70c59703dd09e73a004197bb3567f097fd7b9bc330b31e0339be8b82",
+        "config_rand_read_sizes": [
+          32,
+          32,
+          1,
+          32,
+          64
+        ],
+        "config_rand_roles": [
+          "client_hello_random",
+          "legacy_session_id",
+          "optional_antitesting_byte",
+          "x25519_scalar",
+          "mlkem_seed"
+        ],
+        "origin_flip_origin_changed": true,
+        "origin_flip_origin_sha256": "11ba4fb840e6682d8d82932ecd17eeb51d001d4e4d52d57caa8f621d18454ef9",
+        "origin_flip_peer_identical": true,
+        "origin_input_bytes": 64,
+        "peer_flip_origin_identical": true,
+        "peer_flip_peer_changed": true,
+        "peer_flip_peer_sha256": "522e694d1cb251aba79f64f2c9127ac76f7d2b5749bdfe931997b64fe5e0a735",
+        "peer_input_bytes": 32,
+        "trial": 1
+      },
+      {
+        "agreement_all_ok": true,
+        "base_origin_output_sha256": "9b3a618f3aeab3c82730ff2af6c05abdb7a9dce9bb24c44c70998bbccbfb1099",
+        "base_peer_output_sha256": "7821f6dbbb5a23df68d911431ac4fc31b409ed51abb2f3f1ad55cdc0900c70dc",
+        "config_rand_read_sizes": [
+          32,
+          32,
+          32,
+          64
+        ],
+        "config_rand_roles": [
+          "client_hello_random",
+          "legacy_session_id",
+          "x25519_scalar",
+          "mlkem_seed"
+        ],
+        "origin_flip_origin_changed": true,
+        "origin_flip_origin_sha256": "aa341f194d5f81ee7d0e4949b8711430ee9f544810ad4c06d473a1a9f2af5549",
+        "origin_flip_peer_identical": true,
+        "origin_input_bytes": 64,
+        "peer_flip_origin_identical": true,
+        "peer_flip_peer_changed": true,
+        "peer_flip_peer_sha256": "57e58db6309338f5f6fd9ee2257e42524629d94d2bc7ddad0be081912013b33a",
+        "peer_input_bytes": 32,
+        "trial": 2
+      },
+      {
+        "agreement_all_ok": true,
+        "base_origin_output_sha256": "71c2129afeac951a98fac84ff582158bf21618e65ac77b36aca10a9354c28d78",
+        "base_peer_output_sha256": "3cbb3a87482a8be1997c25493941d89e53397414faabf578e8e266425b4ad963",
+        "config_rand_read_sizes": [
+          32,
+          32,
+          1,
+          32,
+          64
+        ],
+        "config_rand_roles": [
+          "client_hello_random",
+          "legacy_session_id",
+          "optional_antitesting_byte",
+          "x25519_scalar",
+          "mlkem_seed"
+        ],
+        "origin_flip_origin_changed": true,
+        "origin_flip_origin_sha256": "fc2544c6a90a88e1de3d5a9c634c78979043dd3c66da9d15ed0b4cfa40d478ba",
+        "origin_flip_peer_identical": true,
+        "origin_input_bytes": 64,
+        "peer_flip_origin_identical": true,
+        "peer_flip_peer_changed": true,
+        "peer_flip_peer_sha256": "1e629e7ea62b208ea5f5f229bf4dce498a79d1cc727906561ef9fa216b3f7e1c",
+        "peer_input_bytes": 32,
+        "trial": 3
+      },
+      {
+        "agreement_all_ok": true,
+        "base_origin_output_sha256": "c8a5bd5cd0d62069adc41e5c8827c56a98e429ac3edeaaf3aceef6568b9bd542",
+        "base_peer_output_sha256": "758eb976d93cb8bf87b75f293b52c4b1f6ade416b166d4eff68eed912d0c1231",
+        "config_rand_read_sizes": [
+          32,
+          32,
+          32,
+          64
+        ],
+        "config_rand_roles": [
+          "client_hello_random",
+          "legacy_session_id",
+          "x25519_scalar",
+          "mlkem_seed"
+        ],
+        "origin_flip_origin_changed": true,
+        "origin_flip_origin_sha256": "bab6fd923126ee5a2da5c6f9360c956f208482652a78bdbbe164596fd38190ea",
+        "origin_flip_peer_identical": true,
+        "origin_input_bytes": 64,
+        "peer_flip_origin_identical": true,
+        "peer_flip_peer_changed": true,
+        "peer_flip_peer_sha256": "8d148d862b8e2e985d98430bb98e42f05dc2560c7a9b6c7112203061e0389878",
+        "peer_input_bytes": 32,
+        "trial": 4
+      },
+      {
+        "agreement_all_ok": true,
+        "base_origin_output_sha256": "113ba2d187bd40819596b81e431ffcd5d1b423fd26ad14c03531a1d688cb33fc",
+        "base_peer_output_sha256": "e558e6f41d3e9750022cb6eb7096980b0ec87dbdf0d8c66a7f4c3d6b433e669e",
+        "config_rand_read_sizes": [
+          32,
+          32,
+          32,
+          64
+        ],
+        "config_rand_roles": [
+          "client_hello_random",
+          "legacy_session_id",
+          "x25519_scalar",
+          "mlkem_seed"
+        ],
+        "origin_flip_origin_changed": true,
+        "origin_flip_origin_sha256": "20a40e9fcc8a3a4432a43bb3514cde9c8e87eb3c10017903568134e3e6b5cce4",
+        "origin_flip_peer_identical": true,
+        "origin_input_bytes": 64,
+        "peer_flip_origin_identical": true,
+        "peer_flip_peer_changed": true,
+        "peer_flip_peer_sha256": "bfe98a0edeea8d74087b9844c8e7e1d8d4e037cc57fbad52dd5f495b7ce6f638",
+        "peer_input_bytes": 32,
+        "trial": 5
+      },
+      {
+        "agreement_all_ok": true,
+        "base_origin_output_sha256": "3f1535927165a0c1864cd38dbced53179a752cfbbc46544dfef884ba04332885",
+        "base_peer_output_sha256": "3cbf3908b0b102ffec81e6da6053111138baa33af7bc6eb2f9129e5e746ca5a2",
+        "config_rand_read_sizes": [
+          32,
+          32,
+          32,
+          64
+        ],
+        "config_rand_roles": [
+          "client_hello_random",
+          "legacy_session_id",
+          "x25519_scalar",
+          "mlkem_seed"
+        ],
+        "origin_flip_origin_changed": true,
+        "origin_flip_origin_sha256": "e96e20cda46bd37d77e430d7bcb1f883727df3eed6100d0301d059405ed58ebe",
+        "origin_flip_peer_identical": true,
+        "origin_input_bytes": 64,
+        "peer_flip_origin_identical": true,
+        "peer_flip_peer_changed": true,
+        "peer_flip_peer_sha256": "9ce661b8778b22044cb8ea178d98a0bcd3a7bec06b56bfba364f23dfe55a0a26",
+        "peer_input_bytes": 32,
+        "trial": 6
+      },
+      {
+        "agreement_all_ok": true,
+        "base_origin_output_sha256": "19f5cb5481dd6c9d442ea8dcda5d4754dd02c891b4dfa52164467707aa20aa72",
+        "base_peer_output_sha256": "5fae8ca10e9f58222aece36a9d765d4f12c2f438dd48eced328269df3d32c66c",
+        "config_rand_read_sizes": [
+          32,
+          32,
+          1,
+          32,
+          64
+        ],
+        "config_rand_roles": [
+          "client_hello_random",
+          "legacy_session_id",
+          "optional_antitesting_byte",
+          "x25519_scalar",
+          "mlkem_seed"
+        ],
+        "origin_flip_origin_changed": true,
+        "origin_flip_origin_sha256": "d3d2d583fb63796e5506a225701f192116f3dbe13121196ea34f6def7afd2514",
+        "origin_flip_peer_identical": true,
+        "origin_input_bytes": 64,
+        "peer_flip_origin_identical": true,
+        "peer_flip_peer_changed": true,
+        "peer_flip_peer_sha256": "9c896409729031878504173c4e0b23dd00191b33846c8716c604235b18a34ed8",
+        "peer_input_bytes": 32,
+        "trial": 7
+      }
+    ],
+    "endpoint": "client",
+    "origin_flip_origin_changed": 8,
+    "origin_flip_peer_identical": 8,
+    "origin_input_bytes": 64,
+    "peer_flip_origin_identical": 8,
+    "peer_flip_peer_changed": 8,
+    "peer_input_bytes": 32,
+    "status": "PASS",
+    "trials": 8
+  },
+  "go_tls13_server_v2": {
+    "agreement_all_ok": 8,
+    "details": [
+      {
+        "agreement_all_ok": true,
+        "base_origin_output_sha256": "02dcec379e31a10062db315e23ac3143925c4d2bb543d961952d2efcd9dab9c5",
+        "base_peer_output_sha256": "e82e45421b6d1caa75bcd45c604343b4e1e9efa98c66b84a745f4f4fbc2a6b16",
+        "config_rand_read_sizes": [
+          32,
+          1,
+          32,
+          32,
+          1,
+          32
+        ],
+        "config_rand_roles": [
+          "server_hello_random",
+          "optional_antitesting_byte",
+          "x25519_scalar",
+          "mlkem_encaps_seed",
+          "optional_antitesting_byte",
+          "cert_verify_ecdsa"
+        ],
+        "origin_flip_origin_changed": true,
+        "origin_flip_origin_sha256": "21c37a82efff9d4a3e4eb1342d238bcf0ba860a6816b01f2d85dc01f3f45236e",
+        "origin_flip_peer_identical": true,
+        "origin_input_bytes": 32,
+        "peer_flip_origin_identical": true,
+        "peer_flip_peer_changed": true,
+        "peer_flip_peer_sha256": "1be5e0b4565530d546819ac38f1ca7266050df1e61a5f1d2168d025bf3c425bd",
+        "peer_input_bytes": 32,
+        "trial": 0
+      },
+      {
+        "agreement_all_ok": true,
+        "base_origin_output_sha256": "1053b9db103a164df31de2cf0b08507c2e01d9a0f57f733db91e2c0ebe2b0912",
+        "base_peer_output_sha256": "7ec25a88895f3ec7adf1b874539f4f301c700c1424737ae330ffb6c46a5ba111",
+        "config_rand_read_sizes": [
+          32,
+          1,
+          32,
+          32,
+          32
+        ],
+        "config_rand_roles": [
+          "server_hello_random",
+          "optional_antitesting_byte",
+          "x25519_scalar",
+          "mlkem_encaps_seed",
+          "cert_verify_ecdsa"
+        ],
+        "origin_flip_origin_changed": true,
+        "origin_flip_origin_sha256": "fc1f9dd559bdd47269778d3ae44360277deab63554a41fd6cd7439936b10065f",
+        "origin_flip_peer_identical": true,
+        "origin_input_bytes": 32,
+        "peer_flip_origin_identical": true,
+        "peer_flip_peer_changed": true,
+        "peer_flip_peer_sha256": "9bf690b6e738f47d193dd1db536b282b24abbf5f0e6b0c54b6782c1d984dfb48",
+        "peer_input_bytes": 32,
+        "trial": 1
+      },
+      {
+        "agreement_all_ok": true,
+        "base_origin_output_sha256": "c7be33ce5d3bb218adf229366f96628eb7ea6399b5bb4b3263a3e37e5ff9d7fb",
+        "base_peer_output_sha256": "b55590766b6024764364d71e59edd1d75a5a51911c31385c9dcc2a07e4db7ece",
+        "config_rand_read_sizes": [
+          32,
+          1,
+          32,
+          32,
+          1,
+          1,
+          32
+        ],
+        "config_rand_roles": [
+          "server_hello_random",
+          "optional_antitesting_byte",
+          "x25519_scalar",
+          "mlkem_encaps_seed",
+          "optional_antitesting_byte",
+          "optional_antitesting_byte",
+          "cert_verify_ecdsa"
+        ],
+        "origin_flip_origin_changed": true,
+        "origin_flip_origin_sha256": "534e639f0545806b98a801f543b5dbbf528ad53eaa5fc507a5e2dc90ad659a01",
+        "origin_flip_peer_identical": true,
+        "origin_input_bytes": 32,
+        "peer_flip_origin_identical": true,
+        "peer_flip_peer_changed": true,
+        "peer_flip_peer_sha256": "57a6c6bfd036ee14f2aa22dc5c6d0bd1cd58260affbd101765b7fd8fea7fe6ab",
+        "peer_input_bytes": 32,
+        "trial": 2
+      },
+      {
+        "agreement_all_ok": true,
+        "base_origin_output_sha256": "c218854d964aaaa8bd81b80ed40c14eb3f4a6f885c004eb2a055fca6558f11a6",
+        "base_peer_output_sha256": "ac6f4b8cfeaa428611506e032d93a32f102a69e5d317c35095584a0215cc6650",
+        "config_rand_read_sizes": [
+          32,
+          1,
+          32,
+          32,
+          1,
+          32
+        ],
+        "config_rand_roles": [
+          "server_hello_random",
+          "optional_antitesting_byte",
+          "x25519_scalar",
+          "mlkem_encaps_seed",
+          "optional_antitesting_byte",
+          "cert_verify_ecdsa"
+        ],
+        "origin_flip_origin_changed": true,
+        "origin_flip_origin_sha256": "a160209d6b288b9a05c37b60f29bbd2791e1862c0b72b302689d99cdc6be68bc",
+        "origin_flip_peer_identical": true,
+        "origin_input_bytes": 32,
+        "peer_flip_origin_identical": true,
+        "peer_flip_peer_changed": true,
+        "peer_flip_peer_sha256": "0e585df625489318d367c7be8930f8984af7e514c2ea7e8dcdc660152d7553bd",
+        "peer_input_bytes": 32,
+        "trial": 3
+      },
+      {
+        "agreement_all_ok": true,
+        "base_origin_output_sha256": "07482a9db395b131710f8504a1e7733972572648aeb990b5cd742aca0a1789a3",
+        "base_peer_output_sha256": "f842122d2395e09a768f4542fa9ca4b158d17bbad81b6e10b9b221e05406d760",
+        "config_rand_read_sizes": [
+          32,
+          32,
+          32,
+          32
+        ],
+        "config_rand_roles": [
+          "server_hello_random",
+          "x25519_scalar",
+          "mlkem_encaps_seed",
+          "cert_verify_ecdsa"
+        ],
+        "origin_flip_origin_changed": true,
+        "origin_flip_origin_sha256": "1804d0be8a2f1c7d935f00278c32104ee76d647d327fcebe1af55918cff22577",
+        "origin_flip_peer_identical": true,
+        "origin_input_bytes": 32,
+        "peer_flip_origin_identical": true,
+        "peer_flip_peer_changed": true,
+        "peer_flip_peer_sha256": "7f1784676cd178951b3e9571f29e31bb5dc12d731496ddd70dc5562fcf636bc1",
+        "peer_input_bytes": 32,
+        "trial": 4
+      },
+      {
+        "agreement_all_ok": true,
+        "base_origin_output_sha256": "1c8b52fb22ab0f4f5a743e127f0226b7ba4ffa15eae03ab73ade6ae673b4b0b9",
+        "base_peer_output_sha256": "286f5be83a4f02b65694f771992198320136ed6318b0ac126520efcc9f4ca96d",
+        "config_rand_read_sizes": [
+          32,
+          1,
+          32,
+          32,
+          1,
+          1,
+          32
+        ],
+        "config_rand_roles": [
+          "server_hello_random",
+          "optional_antitesting_byte",
+          "x25519_scalar",
+          "mlkem_encaps_seed",
+          "optional_antitesting_byte",
+          "optional_antitesting_byte",
+          "cert_verify_ecdsa"
+        ],
+        "origin_flip_origin_changed": true,
+        "origin_flip_origin_sha256": "a0567015c51e64bf17c0cdee060723fc0e420d375914b0fc0beda882efb2c099",
+        "origin_flip_peer_identical": true,
+        "origin_input_bytes": 32,
+        "peer_flip_origin_identical": true,
+        "peer_flip_peer_changed": true,
+        "peer_flip_peer_sha256": "434d57f1efb53a61fb55856a6f59c675b5e578f44d58650aad6f414c5ccca8de",
+        "peer_input_bytes": 32,
+        "trial": 5
+      },
+      {
+        "agreement_all_ok": true,
+        "base_origin_output_sha256": "28c68710e35e48ac9198bdee120d92f38904a06d605a871bb9c82552b2f247ce",
+        "base_peer_output_sha256": "354a377694e3023bde67ab7d929c0f9e83322d0611322fdd235657f64948bf88",
+        "config_rand_read_sizes": [
+          32,
+          32,
+          32,
+          32
+        ],
+        "config_rand_roles": [
+          "server_hello_random",
+          "x25519_scalar",
+          "mlkem_encaps_seed",
+          "cert_verify_ecdsa"
+        ],
+        "origin_flip_origin_changed": true,
+        "origin_flip_origin_sha256": "7a6a3e11aacbed81a59b710de124246b64950039f34988a0284817d63b3245ba",
+        "origin_flip_peer_identical": true,
+        "origin_input_bytes": 32,
+        "peer_flip_origin_identical": true,
+        "peer_flip_peer_changed": true,
+        "peer_flip_peer_sha256": "c6d3880d99436d3b650ff9b9686678a9d42bc65496bb268e3507e2f7cd5d3f7a",
+        "peer_input_bytes": 32,
+        "trial": 6
+      },
+      {
+        "agreement_all_ok": true,
+        "base_origin_output_sha256": "33ac3fec1e17eb9fb3f51983b9b9565ed8d53cc42a819c849617e438f7f19ff3",
+        "base_peer_output_sha256": "6e8c6c9dacfbe78d6df59b06bd40b8d0e80848603651ee111dfd201e7504d591",
+        "config_rand_read_sizes": [
+          32,
+          1,
+          32,
+          32,
+          1,
+          1,
+          32
+        ],
+        "config_rand_roles": [
+          "server_hello_random",
+          "optional_antitesting_byte",
+          "x25519_scalar",
+          "mlkem_encaps_seed",
+          "optional_antitesting_byte",
+          "optional_antitesting_byte",
+          "cert_verify_ecdsa"
+        ],
+        "origin_flip_origin_changed": true,
+        "origin_flip_origin_sha256": "2656c98e159a55b53129a2816b3b8d0041474db961a1ebc1d158bf3757f5eabb",
+        "origin_flip_peer_identical": true,
+        "origin_input_bytes": 32,
+        "peer_flip_origin_identical": true,
+        "peer_flip_peer_changed": true,
+        "peer_flip_peer_sha256": "4f53b1372764afa13d5cb0f529cb25b1443e5ba5f5991e3283678bcb69e9f1f1",
+        "peer_input_bytes": 32,
+        "trial": 7
+      }
+    ],
+    "endpoint": "server",
+    "origin_flip_origin_changed": 8,
+    "origin_flip_peer_identical": 8,
+    "origin_input_bytes": 32,
+    "peer_flip_origin_identical": 8,
+    "peer_flip_peer_changed": 8,
+    "peer_input_bytes": 32,
+    "status": "PASS",
+    "trials": 8
+  },
+  "go_version": "go1.24.13",
+  "handshake_server_tls13_patch": {
+    "sha256": "e8a19136db0e94328f22864be59413e8ee5943723c5f56950674199d2af5f4f4",
+    "target_file": "crypto/tls/handshake_server_tls13.go",
+    "target_line": 284,
+    "unified_diff": "--- /usr/local/go/src/crypto/tls/handshake_server_tls13.go\t2026-02-03 20:02:30.000000000 +0000\n+++ /usr/local/go-instrumented/src/crypto/tls/handshake_server_tls13.go\t2026-12-14 06:13:40.794724463 +0000\n@@ -281,7 +281,12 @@\n \t\t\tc.sendAlert(alertIllegalParameter)\n \t\t\treturn errors.New(\"tls: invalid X25519MLKEM768 client key share\")\n \t\t}\n-\t\tmlkemSharedSecret, ciphertext := k.Encapsulate()\n+\t\tvar mlkemSeed [32]byte\n+\t\tif _, err := io.ReadFull(c.config.rand(), mlkemSeed[:]); err != nil {\n+\t\t\tc.sendAlert(alertInternalError)\n+\t\t\treturn err\n+\t\t}\n+\t\tmlkemSharedSecret, ciphertext := k.EncapsulateInternal(&mlkemSeed)\n \t\t// draft-kwiatkowski-tls-ecdhe-mlkem-02, Section 3.1.3: \"For\n \t\t// X25519MLKEM768, the shared secret is the concatenation of the ML-KEM\n \t\t// shared secret and the X25519 shared secret. The shared secret is 64\n"
+  },
+  "negotiated_group": "X25519MLKEM768 (4588)",
+  "schema_version": "2.0",
+  "status": "PASS",
+  "stock_go124_server_bypass_audit": {
+    "agreement_ok_count": 8,
+    "finding": "Stock Go 1.24.13 tls.Server calls k.Encapsulate() -> drbg.Read -> sysrand.Read (getrandom(2)), bypassing tls.Config.Rand for ML-KEM-768 encapsulation while still reading X25519, ServerHello.Random, and ECDSA CertificateVerify noise from tls.Config.Rand.",
+    "go_version": "go1.24.13",
+    "mlkem_bypasses_config_rand": true,
+    "server_config_rand_raw_read_sizes": [
+      32,
+      32,
+      32
+    ],
+    "server_config_rand_rollback_mlkem_fresh": 8,
+    "server_config_rand_rollback_secret_fresh": 8,
+    "server_config_rand_rollback_x25519_fresh": 0,
+    "stdlib_file": "crypto/tls/handshake_server_tls13.go:284",
+    "stock_server_expected_roles_without_mlkem": [
+      "server_hello_random",
+      "x25519_scalar",
+      "cert_verify_ecdsa"
+    ],
+    "stock_server_non_one_read_count": 3,
+    "stock_server_non_one_read_sizes": [
+      32,
+      32,
+      32
+    ],
+    "trials": 8
+  },
+  "tls_version": "TLS 1.3 (0x0304)"
+}

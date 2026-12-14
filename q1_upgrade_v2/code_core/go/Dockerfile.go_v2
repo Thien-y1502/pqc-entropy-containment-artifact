@@ -1,0 +1,35 @@
+FROM golang:1.24.13-bookworm@sha256:1a6d4452c65dea36aac2e2d606b01b4a029ec90cc1ae53890540ce6173ea77ac AS build
+WORKDIR /src
+COPY go.mod main.go main_test.go patch_stdlib_tool.go ./
+RUN gofmt -w main.go main_test.go \
+    && mkdir -p /out \
+    && CGO_ENABLED=0 go build -trimpath -ldflags="-s -w" -o /out/go-worker-stock . \
+    && /out/go-worker-stock --mode verify-roles --verify-endpoint client > /out/stock_client_roles.json \
+    && /out/go-worker-stock --mode audit-stock-server > /out/stock_server_bypass_audit.json
+
+# Create an audited instrumented copy of Go 1.24.13 GOROOT where ONLY
+# crypto/tls/handshake_server_tls13.go line 284 routes the 32-byte ML-KEM-768
+# encapsulation seed through c.config.rand() via Go's own EncapsulateInternal,
+# mirroring handshake_client.go:167-171. Stock /usr/local/go remains untouched.
+RUN cp -a /usr/local/go /usr/local/go-instrumented \
+    && go run patch_stdlib_tool.go \
+    && (diff -u /usr/local/go/src/crypto/tls/handshake_server_tls13.go /usr/local/go-instrumented/src/crypto/tls/handshake_server_tls13.go > /out/handshake_server_tls13.patch || test $? -eq 1) \
+    && GOROOT=/usr/local/go-instrumented /usr/local/go-instrumented/bin/go test -v -count=1 ./... \
+    && GOROOT=/usr/local/go-instrumented CGO_ENABLED=0 /usr/local/go-instrumented/bin/go build -trimpath -ldflags="-s -w" -o /out/go-worker-v2 . \
+    && /out/go-worker-v2 --mode verify-roles --verify-endpoint both > /out/v2_client_server_roles.json
+
+FROM python:3.13-slim
+ENV PYTHONDONTWRITEBYTECODE=1 PYTHONUNBUFFERED=1
+RUN groupadd --gid 10001 artifact \
+    && useradd --uid 10001 --gid 10001 --create-home artifact \
+    && mkdir -p /opt/pqc24 /data \
+    && chown -R 10001:10001 /data
+COPY --from=build /out/go-worker-stock /opt/pqc24/go-worker-stock
+COPY --from=build /out/go-worker-v2 /opt/pqc24/go-worker-v2
+COPY --from=build /out/handshake_server_tls13.patch /opt/pqc24/handshake_server_tls13.patch
+COPY --from=build /out/stock_client_roles.json /opt/pqc24/stock_client_roles.json
+COPY --from=build /out/stock_server_bypass_audit.json /opt/pqc24/stock_server_bypass_audit.json
+COPY --from=build /out/v2_client_server_roles.json /opt/pqc24/v2_client_server_roles.json
+USER 10001:10001
+WORKDIR /opt/pqc24
+ENTRYPOINT ["/opt/pqc24/go-worker-v2"]

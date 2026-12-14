@@ -1,0 +1,52 @@
+FROM gcc:13.4.0-bookworm@sha256:3617a214e52a25bde5375dc9503b5e67f01b6c7322a30137e2790aa8e6db5d1f AS build
+
+ARG LIBOQS_VERSION=0.16.0
+ARG LIBOQS_SHA256=162d5b510518ee5f285f82fa1f16402a885176e818bf1b1a4c3c91c9a2f01eae
+RUN apt-get update \
+    && apt-get install -y --no-install-recommends ca-certificates cmake curl ninja-build \
+    && rm -rf /var/lib/apt/lists/*
+WORKDIR /build
+RUN curl -fSL --retry 3 \
+      "https://github.com/open-quantum-safe/liboqs/archive/refs/tags/${LIBOQS_VERSION}.tar.gz" \
+      -o liboqs.tar.gz \
+    && echo "${LIBOQS_SHA256}  liboqs.tar.gz" | sha256sum -c - \
+    && tar -xzf liboqs.tar.gz \
+    && cmake -S "liboqs-${LIBOQS_VERSION}" -B oqs-build -GNinja \
+      -DCMAKE_BUILD_TYPE=RelWithDebInfo \
+      -DCMAKE_INSTALL_PREFIX=/opt/oqs \
+      -DBUILD_SHARED_LIBS=OFF \
+      -DOQS_DIST_BUILD=OFF \
+      -DOQS_OPT_TARGET=generic \
+      -DOQS_USE_OPENSSL=OFF \
+      -DOQS_BUILD_ONLY_LIB=OFF \
+      -DOQS_MINIMAL_BUILD="KEM_ml_kem_768;KEM_hqc_3" \
+    && cmake --build oqs-build --parallel 4 --target oqs kat_kem test_kem \
+    && oqs-build/tests/test_kem "ML-KEM-768" \
+    && oqs-build/tests/test_kem "HQC-3" \
+    && oqs-build/tests/kat_kem "ML-KEM-768" > /tmp/mlkem.kat \
+    && echo "5352539586b6c3df58be6158a6250aeff402bd73060b0a3de68850ac074c17c3  /tmp/mlkem.kat" | sha256sum -c - \
+    && oqs-build/tests/kat_kem "HQC-3" > /tmp/hqc.kat \
+    && echo "b88d4cfe517446854b5d3c85e6602518a526c5eb95571348ce4ab5915faa05b6  /tmp/hqc.kat" | sha256sum -c - \
+    && cmake --install oqs-build
+
+COPY pair_worker_v2.c /build/pair_worker_v2.c
+RUN gcc -O2 -g -std=c11 -Wall -Wextra -Werror \
+      -I/opt/oqs/include \
+      -I"/build/liboqs-${LIBOQS_VERSION}/src/common/sha2" \
+      -I"/build/liboqs-${LIBOQS_VERSION}/src/common/sha3" \
+      /build/pair_worker_v2.c /opt/oqs/lib/liboqs.a \
+      -o /build/liboqs-worker-v2 -lm -pthread \
+    && /build/liboqs-worker-v2 --self-test > /build/liboqs_roles.json \
+    && cat /build/liboqs_roles.json
+
+FROM python:3.13-slim
+ENV PYTHONDONTWRITEBYTECODE=1 PYTHONUNBUFFERED=1
+RUN groupadd --gid 10001 artifact \
+    && useradd --uid 10001 --gid 10001 --create-home artifact \
+    && mkdir -p /opt/pqc24 /data \
+    && chown -R 10001:10001 /data
+COPY --from=build /build/liboqs-worker-v2 /opt/pqc24/liboqs-worker-v2
+COPY --from=build /build/liboqs_roles.json /opt/pqc24/liboqs_roles.json
+USER 10001:10001
+WORKDIR /opt/pqc24
+ENTRYPOINT ["/opt/pqc24/liboqs-worker-v2"]

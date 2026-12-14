@@ -1,0 +1,23 @@
+FROM rust:1.90.0-bookworm@sha256:3914072ca0c3b8aad871db9169a651ccfce30cf58303e5d6f2db16d1d8a7e58f AS build
+WORKDIR /src
+COPY Cargo.toml Cargo.lock ./
+COPY src ./src
+RUN rustc --version > /out-rustc-version.txt \
+    && cargo test --locked -- --nocapture \
+    && cargo build --release --locked \
+    && cp Cargo.lock /out-Cargo.lock \
+    && /src/target/release/p01-xwing-redesign-pilot --verify-roles > /out-rust-roles.json
+
+FROM python:3.13-slim
+ENV PYTHONDONTWRITEBYTECODE=1 PYTHONUNBUFFERED=1
+RUN groupadd --gid 10001 artifact \
+    && useradd --uid 10001 --gid 10001 --create-home artifact \
+    && mkdir -p /opt/pqc24 /data \
+    && chown -R 10001:10001 /data
+COPY --from=build /src/target/release/p01-xwing-redesign-pilot /opt/pqc24/rust-worker-v2
+COPY --from=build /out-Cargo.lock /opt/pqc24/Cargo.lock
+COPY --from=build /out-rustc-version.txt /opt/pqc24/rustc-version.txt
+COPY --from=build /out-rust-roles.json /opt/pqc24/rust_roles.json
+USER 10001:10001
+WORKDIR /opt/pqc24
+ENTRYPOINT ["/opt/pqc24/rust-worker-v2"]

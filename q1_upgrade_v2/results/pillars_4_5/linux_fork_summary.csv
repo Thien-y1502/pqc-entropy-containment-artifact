@@ -1,0 +1,4 @@
+condition,kernel_version,openssl_version,n_fork_pairs,n_child_processes,origin_madvise_applied,peer_madvise_applied,origin_magic_intact_children,peer_magic_intact_children,origin_reseeded_children,peer_reseeded_children,origin_fresh_n,peer_fresh_n,wire_fresh_n,secret_fresh_n,decaps_ok_n,decaps_total_n,mean_child_latency_us,min_child_latency_us,max_child_latency_us
+S1_Both_Unprotected_Clone,"Linux 6.18.58.1-microsoft-standard-WSL2 x86_64","OpenSSL 3.5.10 1 Dec 2026",16,32,0,0,32,32,0,0,0,0,0,0,32,32,2032.81,1772.88,2782.50
+S2_Peer_WipeOnFork_Protected,"Linux 6.18.58.1-microsoft-standard-WSL2 x86_64","OpenSSL 3.5.10 1 Dec 2026",16,32,0,1,32,0,0,32,0,16,16,16,32,32,2017.44,1850.84,3985.49
+S3_Both_WipeOnFork_Protected,"Linux 6.18.58.1-microsoft-standard-WSL2 x86_64","OpenSSL 3.5.10 1 Dec 2026",16,32,1,1,0,0,32,32,16,16,16,16,32,32,2812.90,1937.63,4672.12
