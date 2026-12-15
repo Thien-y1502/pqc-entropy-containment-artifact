@@ -1,0 +1,124 @@
+{
+  "paper": "24_PQC_Entropy_Containment_IEEE_TIFS",
+  "status": "PASS",
+  "runtime_seconds": 0.553,
+  "suite_a_1600_pairs": {
+    "total_pairs": 1600,
+    "exact_sha256_replay_parity": 800,
+    "key_agreement_ok": 1600,
+    "expectation_matches": 1600
+  },
+  "suite_b_320_noninterference": {
+    "A0_SHARED": {
+      "pass": 0,
+      "total": 64
+    },
+    "A1_LABEL_ONLY": {
+      "pass": 0,
+      "total": 64
+    },
+    "A2_GLOBAL_SPLIT_SHAM": {
+      "pass": 0,
+      "total": 64
+    },
+    "A3_ROLE_ROUTED": {
+      "pass": 64,
+      "total": 64
+    },
+    "A4_HEDGED": {
+      "pass": 0,
+      "total": 64
+    }
+  },
+  "external_libraries_and_linux_fork": {
+    "openssl35_r1": {
+      "OSSL-Shared": {
+        "peer_fresh": 0,
+        "direct_peer_inv": 0
+      },
+      "OSSL-ShamOverride": {
+        "peer_fresh": 0,
+        "direct_peer_inv": 0
+      },
+      "OSSL-IsolatedLibCtx": {
+        "peer_fresh": 8,
+        "direct_peer_inv": 8
+      },
+      "OSSL-NativeHybrid": {
+        "peer_fresh": 0,
+        "direct_peer_inv": 0
+      }
+    },
+    "circl_r1": {
+      "CIRCL-SharedRand": {
+        "peer_fresh": 0,
+        "direct_peer_inv": 0
+      },
+      "CIRCL-UnreachedWrapper": {
+        "peer_fresh": 0,
+        "direct_peer_inv": 0
+      },
+      "CIRCL-HybridShakeCoupled": {
+        "peer_fresh": 8,
+        "direct_peer_inv": 0
+      },
+      "CIRCL-XWingSharedRand": {
+        "peer_fresh": 0,
+        "direct_peer_inv": 0
+      },
+      "CIRCL-RoleSplitSeed": {
+        "peer_fresh": 8,
+        "direct_peer_inv": 8
+      }
+    },
+    "linux_fork": {
+      "total_pairs": 48,
+      "total_child_processes": 96,
+      "S1_secret_fresh": "0/16",
+      "S2_secret_fresh": "16/16",
+      "S3_secret_fresh": "16/16",
+      "S1_mean_us": 2032.81,
+      "S2_mean_us": 2017.44,
+      "S3_mean_us": 2812.9,
+      "fisher_exact_s2_vs_s1_p": 3.327341955041987e-09,
+      "wilcoxon_latency_s1_vs_s2_p": 0.5618896484375
+    }
+  },
+  "paired_cost_contrasts": {
+    "nominal_36_all_include_1": "36/36",
+    "ratio_ci95_min": 0.8925439348887477,
+    "ratio_ci95_max": 1.100634447863118
+  },
+  "sklearn_oracle_separation": {
+    "total_r1_pairs_evaluated": 232,
+    "naive_pairwise_freshness": {
+      "confusion_matrix_tn_fp_fn_tp": [
+        144,
+        40,
+        0,
+        48
+      ],
+      "accuracy": 0.8275862068965517,
+      "precision": 0.5454545454545454,
+      "recall": 1.0,
+      "f1": 0.7058823529411765
+    },
+    "direct_counterfactual_noninterference": {
+      "confusion_matrix_tn_fp_fn_tp": [
+        184,
+        0,
+        0,
+        48
+      ],
+      "accuracy": 1.0,
+      "precision": 1.0,
+      "recall": 1.0,
+      "f1": 1.0
+    }
+  },
+  "generated_files": [
+    "pqc_noninterference_and_external_audit.png",
+    "pqc_linux_fork_and_cost_audit.png",
+    "cpu_repro_summary.json"
+  ]
+}

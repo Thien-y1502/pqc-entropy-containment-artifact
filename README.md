@@ -23,6 +23,17 @@ The extended evaluation expands the framework across six technical dimensions:
 - **Fail-Closed Pure-Vector Figure Studio (`q1_upgrade_v2/figures_studio/`):** `generate_all_figures.py` and byte-identical `fig1.pdf`–`fig7.pdf` (native 7.16 in IEEEtran two-column width, 100% vector PDF with zero embedded raster images).
 - **Integrity Manifest (`q1_upgrade_v2/SHA256SUMS.txt`):** SHA-256 digests covering every code, data, and figure file in `q1_upgrade_v2/`.
 
+## Quick CPU Start (scikit-learn / NumPy / SciPy — No PyTorch Required)
+
+All Go 1.24.13, RustCrypto X-Wing, liboqs, OpenSSL 3.5.10, Cloudflare CIRCL, C/Linux `fork(2)`, and Docker harnesses remain intact for end-to-end containerized execution. To run fast offline verification of all archived 1,600-pair Suite A, 320-pair Suite B noninterference, external-library (OpenSSL / CIRCL), 96-process Linux `fork(2)`, and paired process-cost outputs—including `scikit-learn` confusion-matrix oracle separation and exact Fisher/Wilcoxon diagnostics—with zero Docker, Go, Rust, or PyTorch dependencies:
+
+```bash
+pip install -r requirements_cpu.txt
+py -3.12 run_sklearn_repro.py
+```
+
+Verified summaries and diagnostic plots are saved to `outputs_cpu/` in under 5 seconds.
+
 ## Quick Verification (Extended Artifact)
 
 Install Python dependencies (`matplotlib`, `numpy`, `pymupdf`) and verify all recorded empirical digests and figures directly:
