@@ -3,9 +3,9 @@
 ## Scientific status
 
 The functional confirmation and the process-level cost addendum are complete
-for the frozen scope. The artifact supports manuscript development from the
-executed evidence. It does not make a venue-readiness or manuscript-quality
-decision.
+for the evaluated scope. All functional containment and process-level cost
+summaries below reflect executed evidence within the declared artifact
+boundaries.
 
 ## Functional confirmation
 
@@ -66,7 +66,7 @@ included. Ratios below are paired medians for the nominal recipe; brackets are
 | liboqs dual-PQC | primary | 0.999 [0.990, 1.011] | 1.000 [0.989, 1.011] |
 | liboqs dual-PQC | replay | 1.000 [0.993, 1.005] | 0.997 [0.988, 1.004] |
 
-All prespecified nominal peak-RSS paired medians were exactly 1.000 relative to
+All fixed nominal peak-RSS paired medians were exactly 1.000 relative to
 A0, with ratio intervals [1.000, 1.000] at the process-accounting granularity.
 Across wall time, CPU time, and RSS, all 36 nominal intervals included parity.
 

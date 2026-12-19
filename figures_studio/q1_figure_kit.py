@@ -90,7 +90,7 @@ def apply_style(
         "font.family": p["font.family"],
         "font.serif": p["font.serif"],
         "mathtext.fontset": p["mathtext.fontset"],
-        "axes.formatter.use_mathtext": p.get("axes.formatter.use_mathtext", False),
+        "axes.formatter.use_mathtext": p["axes.formatter.use_mathtext"] if "axes.formatter.use_mathtext" in p else False,
         "font.size": base_font,
         "axes.titlesize": title_font,
         "axes.titleweight": "bold",
@@ -138,23 +138,23 @@ def _max_axes_top_fig_frac(fig) -> float:
         try:
             ab = ax.get_window_extent(renderer)
             max_y1 = max(max_y1, float(ab.y1) / fig_h)
-        except Exception:
-            pass
+        except (AttributeError, RuntimeError, ValueError):
+                continue
         for t_attr in ("title", "_left_title", "_right_title"):
             t_obj = getattr(ax, t_attr, None)
             if t_obj is not None and t_obj.get_text():
                 try:
                     tb = t_obj.get_window_extent(renderer)
                     max_y1 = max(max_y1, float(tb.y1) / fig_h)
-                except Exception:
-                    pass
+                except (AttributeError, RuntimeError, ValueError):
+                continue
     sup = getattr(fig, "_suptitle", None)
     if sup is not None and sup.get_text():
         try:
             sb = sup.get_window_extent(renderer)
             max_y1 = max(max_y1, float(sb.y1) / fig_h)
-        except Exception:
-            pass
+        except (AttributeError, RuntimeError, ValueError):
+                continue
     return max_y1 if max_y1 > 0.0 else 0.90
 
 
@@ -325,8 +325,8 @@ def place_panel_top_legend(
             try:
                 tb = t_obj.get_window_extent(renderer)
                 max_title_y1 = max(max_title_y1, float(tb.y1))
-            except Exception:
-                pass
+            except (AttributeError, RuntimeError, ValueError):
+                continue
     y_ax = max(1.02, 1.0 + (max_title_y1 - float(ax_bbox.y1) + pad_px) / ax_h_px)
     return ax.legend(handles, labels, bbox_to_anchor=(0.5, y_ax), **leg_kwargs)
 
