@@ -139,7 +139,7 @@ def _max_axes_top_fig_frac(fig) -> float:
             ab = ax.get_window_extent(renderer)
             max_y1 = max(max_y1, float(ab.y1) / fig_h)
         except (AttributeError, RuntimeError, ValueError):
-                continue
+            continue
         for t_attr in ("title", "_left_title", "_right_title"):
             t_obj = getattr(ax, t_attr, None)
             if t_obj is not None and t_obj.get_text():
@@ -147,14 +147,14 @@ def _max_axes_top_fig_frac(fig) -> float:
                     tb = t_obj.get_window_extent(renderer)
                     max_y1 = max(max_y1, float(tb.y1) / fig_h)
                 except (AttributeError, RuntimeError, ValueError):
-                continue
+                    continue
     sup = getattr(fig, "_suptitle", None)
     if sup is not None and sup.get_text():
         try:
             sb = sup.get_window_extent(renderer)
             max_y1 = max(max_y1, float(sb.y1) / fig_h)
         except (AttributeError, RuntimeError, ValueError):
-                continue
+            return max_y1 if max_y1 > 0.0 else 0.90
     return max_y1 if max_y1 > 0.0 else 0.90
 
 

@@ -1,7 +1,7 @@
 {
   "paper": "24_PQC_Entropy_Containment_IEEE_TIFS",
   "status": "PASS",
-  "runtime_seconds": 0.553,
+  "runtime_seconds": 1.215,
   "suite_a_1600_pairs": {
     "total_pairs": 1600,
     "exact_sha256_replay_parity": 800,
