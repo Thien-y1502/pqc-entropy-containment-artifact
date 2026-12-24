@@ -1,22 +1,34 @@
 {
-  "title": "Entropy-State Fault Containment in Hybrid and Dual PQC: Reproducibility Code, Benchmark Data, and Vector Figures (v1.0.0)",
-  "description": "Reproducibility code, matched-pair fault datasets, and vector figures for PQC entropy containment.",
+  "title": "Entropy-State Fault Containment in Hybrid and Dual Post-Quantum Key Establishment: Formal Analysis, Production Library Audits, and Kernel-Level Validation (v2.0.0)",
+  "description": "Public reproducibility code, matched-pair and direct counterfactual datasets, external production library audits (OpenSSL 3.5.10, Cloudflare CIRCL 1.6.5, Go 1.24.13/1.26.12), Linux MADV_WIPEONFORK kernel testbed, and pure-vector figures.",
   "upload_type": "software",
   "access_right": "open",
   "license": "MIT",
-  "version": "1.0.0",
+  "version": "2.0.0",
   "keywords": [
-    "reproducibility",
-    "scientific-computing"
+    "post-quantum cryptography",
+    "ML-KEM",
+    "hybrid key establishment",
+    "randomness rollback",
+    "counterfactual noninterference",
+    "reproducibility"
   ],
   "creators": [
     {
       "name": "Nguyen, Minh Tuan",
-      "affiliation": "Posts and Telecommunications Institute of Technology (PTIT)"
+      "affiliation": "Posts and Telecommunications Institute of Technology (PTIT), Ho Chi Minh City, Viet Nam"
     },
     {
       "name": "Bui, Phi Hung",
-      "affiliation": "Posts and Telecommunications Institute of Technology (PTIT)"
+      "affiliation": "Posts and Telecommunications Institute of Technology (PTIT), Ho Chi Minh City, Viet Nam"
+    },
+    {
+      "name": "Nguyen, Anh Khoa",
+      "affiliation": "Posts and Telecommunications Institute of Technology (PTIT), Ho Chi Minh City, Viet Nam"
+    },
+    {
+      "name": "Nguyen, Hong Son",
+      "affiliation": "Posts and Telecommunications Institute of Technology (PTIT), Ho Chi Minh City, Viet Nam"
     }
   ]
 }

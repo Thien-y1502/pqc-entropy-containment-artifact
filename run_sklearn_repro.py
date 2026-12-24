@@ -1,7 +1,6 @@
 #!/usr/bin/env python3
-"""Lightweight CPU offline verification & statistical diagnostics for Paper #24:
-Entropy-State Fault Containment in Hybrid and Dual Post-Quantum Key Establishment
-(IEEE TIFS).
+"""Lightweight CPU offline verification & statistical diagnostics for:
+Entropy-State Fault Containment in Hybrid and Dual Post-Quantum Key Establishment.
 
 All Go 1.24.13, RustCrypto X-Wing, liboqs, OpenSSL 3.5.10, Cloudflare CIRCL,
 C/Linux fork(2), and Docker harnesses remain intact for end-to-end execution.
@@ -439,7 +438,7 @@ def main() -> None:
 
     elapsed = time.perf_counter() - t0
     summary = {
-        "paper": "24_PQC_Entropy_Containment_IEEE_TIFS",
+        "paper": "Entropy-State Fault Containment in Hybrid and Dual Post-Quantum Key Establishment",
         "status": "PASS",
         "runtime_seconds": round(elapsed, 3),
         "suite_a_1600_pairs": {k: v for k, v in sa.items() if k != "r1_primary_rows"},
@@ -453,7 +452,7 @@ def main() -> None:
 
     lf = ext["linux_fork"]
     print("=" * 76)
-    print("PAPER #24 CPU PQC ENTROPY CONTAINMENT & SKLEARN ORACLE AUDIT: PASS")
+    print("CPU PQC ENTROPY CONTAINMENT & SKLEARN ORACLE AUDIT: PASS")
     print("=" * 76)
     print(f"Suite A (1,600 pairs) : {sa['exact_sha256_replay_parity']}/800 exact SHA-256 replay parity | {sa['key_agreement_ok']}/1600 key agreement")
     print(f"Suite B (320 pairs)   : A3_ROLE_ROUTED={sb['by_arch']['A3_ROLE_ROUTED']['pass']}/64 | all other controls=0/256")

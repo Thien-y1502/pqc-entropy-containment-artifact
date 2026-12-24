@@ -1,8 +1,8 @@
 cff-version: 1.2.0
 message: "If you use this artifact, please cite the accompanying manuscript and repository."
-title: "Entropy-State Fault Containment in Hybrid and Dual PQC — Reproducibility & Figure Artifact"
-version: "1.0.0"
-date-released: "2026-12-09"
+title: "Entropy-State Fault Containment in Hybrid and Dual Post-Quantum Key Establishment: Formal Analysis, Production Library Audits, and Kernel-Level Validation"
+version: "2.0.0"
+date-released: "2026-12-24"
 license: MIT
 authors:
   - family-names: "Nguyen"
@@ -10,5 +10,11 @@ authors:
     affiliation: "Posts and Telecommunications Institute of Technology (PTIT), Ho Chi Minh City, Viet Nam"
   - family-names: "Bui"
     given-names: "Phi Hung"
+    affiliation: "Posts and Telecommunications Institute of Technology (PTIT), Ho Chi Minh City, Viet Nam"
+  - family-names: "Nguyen"
+    given-names: "Anh Khoa"
+    affiliation: "Posts and Telecommunications Institute of Technology (PTIT), Ho Chi Minh City, Viet Nam"
+  - family-names: "Nguyen"
+    given-names: "Hong Son"
     affiliation: "Posts and Telecommunications Institute of Technology (PTIT), Ho Chi Minh City, Viet Nam"
 repository-code: "https://github.com/Thien-y1502/pqc-entropy-containment-artifact"

@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Host orchestrator for Pillars 1-3 (Mode 2B IEEE TIFS upgrade).
+"""Host orchestrator for Pillars 1-3 (extended evaluation suite).
 
 Executes all 4 core PQC paths inside Docker containers (pqc24-core-go,
 pqc24-core-rust, pqc24-core-liboqs) with --rm, verifies stock Go 1.24.13

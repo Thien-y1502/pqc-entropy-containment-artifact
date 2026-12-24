@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Publication-grade pure-vector IEEE TIFS figure generator (1.0x native 7.14 in width).
+"""Publication-grade pure-vector IEEE two-column figure generator (1.0x native 7.14 in width).
 
 Strict fail-closed data provenance:
 - Reads every quantitative figure directly from raw CSV/JSON/JSONL files in
